@@ -99,12 +99,23 @@ class ImporterExporter {
 		$import_file = sanitize_text_field( $_FILES['import_file']['tmp_name'] );
 		$settings    = wp_json_file_decode( $import_file );
 
+		if ( empty( $settings ) || ! is_array( $settings ) ) {
+			wp_die(
+				esc_html__( 'The file could not be read or does not contain valid data', 'float-menu' ),
+				esc_html__( 'Error', 'float-menu' ),
+				[ 'response' => 400 ] );
+		}
+
 		$columns = DBManager::get_columns();
 
 		$update = ! empty( $_POST['wpie_import_update'] ) ? '1' : '';
 		// phpcs:enable
 
 		foreach ( $settings as $key => $val ) {
+			if ( ! is_object( $val ) ) {
+				continue;
+			}
+
 			$data    = [];
 			$formats = [];
 
@@ -112,7 +123,7 @@ class ImporterExporter {
 				$name = $column->Field;
 
 				if ( $name === 'param' ) {
-					$param_input   = maybe_unserialize( $val->$name );
+					$param_input   = self::safe_unserialize( $val->$name ?? '' );
 					$new_param     = UpdateDB::update_param( $param_input );
 					$param_output  = maybe_serialize( $new_param );
 					$data[ $name ] = $param_output;
@@ -159,6 +170,24 @@ class ImporterExporter {
 		$parts = explode( '.', $str );
 
 		return end( $parts );
+	}
+
+	/**
+	 * Unserialize data coming from an uploaded file.
+	 *
+	 * Objects are never instantiated, so a crafted file cannot trigger
+	 * PHP object injection.
+	 *
+	 * @param mixed $data The value stored in the import file.
+	 *
+	 * @return mixed
+	 */
+	private static function safe_unserialize( $data ) {
+		if ( ! is_string( $data ) || ! is_serialized( $data ) ) {
+			return $data;
+		}
+
+		return unserialize( $data, [ 'allowed_classes' => false ] );
 	}
 
 	/**

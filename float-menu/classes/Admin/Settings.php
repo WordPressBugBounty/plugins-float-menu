@@ -63,12 +63,17 @@ class Settings {
 			wp_send_json_error(['message' => 'Invalid nonce'], 400);
 		}
 
-		$info = $request['info'];
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => 'Permission denied' ], 403 );
+		}
 
+		$info = ( isset( $request['info'] ) && is_array( $request['info'] ) ) ? $request['info'] : [];
 
 		$id = isset( $info['tool_id'] ) ? absint( $info['tool_id'] ) : 0;
 
-		$settings = apply_filters( WOWP_Plugin::PREFIX . '_save_settings', $info['param'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		$param = ( isset( $info['param'] ) && is_array( $info['param'] ) ) ? $info['param'] : [];
+
+		$settings = apply_filters( WOWP_Plugin::PREFIX . '_save_settings', $param ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 
 		$data    = [
 			'title'  => isset( $info['title'] ) ? sanitize_text_field( wp_unslash( $info['title'] ) ) : '',

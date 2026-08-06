@@ -365,14 +365,20 @@ class ListTable extends WP_List_Table {
 	}
 
 	private function sort_data( $a, $b ): int {
-		// If no sort, default to title
+		// If no sort, default to ID
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$orderby = ( ! empty( $_GET['orderby'] ) ) ? sanitize_text_field( wp_unslash($_GET['orderby']) ) : 'ID';
+
+		// Only allow columns that are actually declared as sortable.
+		if ( ! array_key_exists( $orderby, $this->get_sortable_columns() ) ) {
+			$orderby = 'ID';
+		}
+
 		// If no order, default to asc
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$order = ( ! empty( $_GET['order'] ) ) ? sanitize_text_field( wp_unslash($_GET['order']) ) : 'desc';
 		// Determine sort order
-		$result = strnatcmp( $a[ $orderby ], $b[ $orderby ] );
+		$result = strnatcmp( (string) ( $a[ $orderby ] ?? '' ), (string) ( $b[ $orderby ] ?? '' ) );
 
 		// Send final sort direction to usort
 		return ( $order === 'asc' ) ? $result : - $result;

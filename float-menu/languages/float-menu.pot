@@ -53,10 +53,6 @@ msgstr ""
 msgid "Add title"
 msgstr ""
 
-#: admin/pages/2.settings.php:43
-msgid "Item Savied"
-msgstr ""
-
 #: admin/pages/3.tools.php:18
 msgid "Export Settings"
 msgstr ""
@@ -114,6 +110,39 @@ msgstr ""
 
 #: admin/pages/6.pro.php:18
 msgid "Choose from 7 elegant animations to showcase your menu items. "
+msgstr ""
+
+#: admin/pages/6.pro.php:24
+msgid "Label Effects"
+msgstr ""
+
+#: admin/pages/6.pro.php:25
+msgid ""
+"Unlock five extra ways to reveal the label next to a button — Slide-out, "
+"Slide-out-fade, Slide-in, Slide-out-out and Slide-in-in — on top of the "
+"standard None and Fade."
+msgstr ""
+
+#: admin/pages/6.pro.php:28
+msgid "Hold Open & Hover Control"
+msgstr ""
+
+#: admin/pages/6.pro.php:29
+msgid ""
+"Keep a label permanently open to highlight your most important button, and "
+"hide it automatically when the visitor hovers over another menu item."
+msgstr ""
+
+#: admin/pages/6.pro.php:113
+msgid "Media & Navigation Control"
+msgstr ""
+
+#: admin/pages/6.pro.php:114
+msgid ""
+"Take control of your media players directly from the menu with Play, Pause, "
+"Mute, Loop, Reset and Volume commands. Plus, integrated browser navigation "
+"like Go Back, Go Forward and Back to the referring page for a smoother "
+"browsing experience."
 msgstr ""
 
 #: admin/pages/6.pro.php:22
@@ -304,6 +333,16 @@ msgstr ""
 
 #: admin/pages/6.pro.php:112
 msgid "Rotate and flip icons to enhance visual appeal."
+msgstr ""
+
+#: admin/pages/6.pro.php:134
+msgid "Icon Class"
+msgstr ""
+
+#: admin/pages/6.pro.php:135
+msgid ""
+"Not limited to the bundled library — enter the CSS class of any icon font "
+"already loaded by your theme or another plugin and use it as a menu icon."
 msgstr ""
 
 #: admin/pages/6.pro.php:116
@@ -813,7 +852,7 @@ msgstr ""
 msgid "PRO VERSION"
 msgstr ""
 
-#: classes/Admin/AdminNotices.php:57
+#: admin/pages/2.settings.php:43 classes/Admin/AdminNotices.php:57
 msgid "Item Saved"
 msgstr ""
 
@@ -946,12 +985,16 @@ msgid "Please select a file to import"
 msgstr ""
 
 #: classes/Admin/ImporterExporter.php:82 classes/Admin/ImporterExporter.php:89
-#: classes/Admin/ImporterExporter.php:95
+#: classes/Admin/ImporterExporter.php:95 classes/Admin/ImporterExporter.php:105
 msgid "Error"
 msgstr ""
 
 #: classes/Admin/ImporterExporter.php:88
 msgid "Please upload a valid .json file"
+msgstr ""
+
+#: classes/Admin/ImporterExporter.php:104
+msgid "The file could not be read or does not contain valid data"
 msgstr ""
 
 #: classes/Admin/ListTable.php:65

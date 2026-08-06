@@ -20,6 +20,14 @@ $features = [
 			'desc'  => __( 'Choose from 7 elegant animations to showcase your menu items. ', 'float-menu' ),
 			'link'  => 'https://share.cleanshot.com/MgVPrRgq',
 		],
+		[
+			'title' => __( 'Label Effects', 'float-menu' ),
+			'desc'  => __( 'Unlock five extra ways to reveal the label next to a button — Slide-out, Slide-out-fade, Slide-in, Slide-out-out and Slide-in-in — on top of the standard None and Fade.', 'float-menu' ),
+		],
+		[
+			'title' => __( 'Hold Open & Hover Control', 'float-menu' ),
+			'desc'  => __( 'Keep a label permanently open to highlight your most important button, and hide it automatically when the visitor hovers over another menu item.', 'float-menu' ),
+		],
         [
 			'title' => __( 'Deeper Analytics', 'float-menu' ),
 			'desc'  => __( ' Empower with a deeper understanding of how users interact with your menu! This powerful feature allows you to track user clicks on specific menu items within Google Analytics. ', 'float-menu' ),
@@ -103,7 +111,7 @@ $features = [
 		],
 		[
 			'title' => __( 'Media & Navigation Control', 'float-menu' ),
-			'desc'  => __( 'Take control of your media players directly from the menu with Play, Pause, Mute, and Volume commands. Plus, integrated browser navigation like Go Back and Go Forward for a smoother browsing experience.', 'float-menu' ),
+			'desc'  => __( 'Take control of your media players directly from the menu with Play, Pause, Mute, Loop, Reset and Volume commands. Plus, integrated browser navigation like Go Back, Go Forward and Back to the referring page for a smoother browsing experience.', 'float-menu' ),
 		],
 		[
 			'title' => __( 'Copy URL & Bookmark', 'float-menu' ),
@@ -121,6 +129,10 @@ $features = [
 			'title' => __( 'Icon Settings', 'float-menu' ),
 			'desc'  => __( 'Rotate and flip icons to enhance visual appeal.', 'float-menu' ),
 			'link'  => 'https://share.cleanshot.com/0thhSXx6',
+		],
+		[
+			'title' => __( 'Icon Class', 'float-menu' ),
+			'desc'  => __( 'Not limited to the bundled library — enter the CSS class of any icon font already loaded by your theme or another plugin and use it as a menu icon.', 'float-menu' ),
 		],
 		[
 			'title' => __( 'Emoji and Letter', 'float-menu' ),

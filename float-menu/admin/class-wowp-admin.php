@@ -86,6 +86,10 @@ class WOWP_Admin {
 			$param['menu_1']['item_link'] = map_deep( wp_unslash( $request['menu_1']['item_link'] ), array($this, 'sanitize_link') );
 		}
 
+		if ( isset( $request['link'] ) ) {
+			$param['link'] = $this->sanitize_link( wp_unslash( $request['link'] ) );
+		}
+
 		return $param;
 	}
 
@@ -118,7 +122,7 @@ class WOWP_Admin {
 		$url_assets = WOWP_Plugin::url() . 'vendors/';
 
 		$url_fontawesome = $url_assets . 'fontawesome/css/all.min.css';
-		wp_enqueue_style( $handle . '-fontawesome', $url_fontawesome, null, '7.0' );
+		wp_enqueue_style( $handle . '-fontawesome', $url_fontawesome, null, '7.1' );
 
 		$fonticonpicker_js = $url_assets . 'fonticonpicker/js/jquery.fonticonpicker.js';
 		wp_enqueue_script( $handle . '-fonticonpicker', $fonticonpicker_js, array( 'jquery' ), $version, true );

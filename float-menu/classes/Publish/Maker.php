@@ -354,10 +354,10 @@ class Maker {
 		}
 
 		if ( ! empty( $menu['radius_icon'][ $i ] ) ) {
-			$style .= '--fm-icon-radius: ' . $menu['icon_radius_top_left'][ $i ] . 'px ';
-			$style .= $menu['icon_radius_top_right'][ $i ] . 'px ';
-			$style .= $menu['icon_radius_bottom_right'][ $i ] . 'px ';
-			$style .= $menu['icon_radius_bottom_left'][ $i ] . 'px;';
+			$style .= '--fm-icon-radius: ' . ( $menu['icon_radius_top_left'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['icon_radius_top_right'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['icon_radius_bottom_right'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['icon_radius_bottom_left'][ $i ] ?? 0 ) . 'px;';
 		}
 
 		$out = '<span class="fm-icon' . esc_attr( $class ) . '"';
@@ -408,10 +408,10 @@ class Maker {
 		}
 
 		if ( ! empty( $menu['radius_label'][ $i ] ) ) {
-			$style .= '--fm-label-radius: ' . $menu['icon_radius_top_left'][ $i ] . 'px ';
-			$style .= $menu['label_radius_top_right'][ $i ] . 'px ';
-			$style .= $menu['label_radius_bottom_right'][ $i ] . 'px ';
-			$style .= $menu['label_radius_bottom_left'][ $i ] . 'px;';
+			$style .= '--fm-label-radius: ' . ( $menu['label_radius_top_left'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['label_radius_top_right'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['label_radius_bottom_right'][ $i ] ?? 0 ) . 'px ';
+			$style .= ( $menu['label_radius_bottom_left'][ $i ] ?? 0 ) . 'px;';
 		}
 
 		$icon_type = ! empty( $this->menu['icon_type'][ $i ] ) ? $this->menu['icon_type'][ $i ] : 'icon';

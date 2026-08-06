@@ -61,7 +61,7 @@ if ( ! empty( $options['id'] ) ) {
 					<?php else: ?>
                         <span class="wpie-icon wpie_icon-link"></span>
 					<?php endif; ?>
-                    <input type="url" name="link" id="link" value="<?php echo esc_url( $link ); ?>">
+                    <input type="url" name="param[link]" id="link" value="<?php echo esc_url( $link ); ?>">
                 </label>
             </div>
 

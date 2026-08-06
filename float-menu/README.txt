@@ -3,9 +3,9 @@ Contributors: Wpcalc, lobov
 Donate link: https://wow-estore.com/item/float-menu-pro/
 Tags: floating menu, sticky menu, menu, navigation, side menu
 Requires at least: 4.3
-Tested up to: 7.0
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 7.2.4
+Stable tag: 7.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,17 @@ No, **Float Menu is lightweight and optimized for speed**, ensuring minimal impa
 1. Menu
 
 == Changelog ==
+= 7.2.5 =
+* Updated: The Pro features list now covers label effects, hold open / hover control, icon classes and the full set of media and navigation actions.
+* Improved: Security by adding a capability check to the settings save handler.
+* Improved: Security of the import tool — uploaded data is no longer able to instantiate PHP objects.
+* Fixed: The "Link" field on the item edit screen was not saved, so the "View" row action never appeared.
+* Fixed: Invalid or empty import files are now reported with an error instead of causing a PHP warning.
+* Fixed: A wrong corner value was used for the label border radius.
+* Fixed: PHP warnings when sorting the items list by an unknown column.
+* Fixed: Font Awesome version mismatch between the admin panel and the frontend.
+* Fixed: Typo in the "Item Saved" notice.
+
 = 7.2.4 =
 * Fixed a minor bug with output tags
 * Fixed: a minor bug with code quality
