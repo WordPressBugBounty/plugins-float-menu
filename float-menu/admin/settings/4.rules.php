@@ -11,6 +11,12 @@ defined( 'ABSPATH' ) || exit;
 
 $data  = include( 'options/rules.php' );
 $field = new CreateFields( $options, $data['opt'] );
+?>
+    <div class="wpie-rules-summary">
+        <span class="wpie-rules-summary__title"><?php esc_html_e( 'The menu is shown:', 'float-menu' ); ?></span>
+        <span class="wpie-rules-summary__items" aria-live="polite"></span>
+    </div>
+<?php
 
 foreach ( $data['args'] as $key => $value ) {
 	$item_order = ! empty( $options['item_order'][ $key ] ) ? 1 : 0;
@@ -26,12 +32,15 @@ foreach ( $data['args'] as $key => $value ) {
             </span>
             <span class="wpie-item_heading_label"><?php echo esc_html( $value['title'] ); ?></span>
             <span class="wpie-item_heading_type"></span>
-            <span class="wpie-item_heading_toogle">
+            <span class="wpie-item_heading_toogle" aria-hidden="true">
                 <span class="wpie-icon wpie_icon-chevron-down"></span>
                 <span class="wpie-icon wpie_icon-chevron-up"></span>
             </span>
         </summary>
         <div class="wpie-item_content">
+			<?php if ( ! empty( $value['desc'] ) ) : ?>
+                <p class="wpie-section__desc"><?php echo esc_html( $value['desc'] ); ?></p>
+			<?php endif; ?>
             <div class="wpie-fieldset wpie-<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( $key ); ?>">
 				<?php
 				foreach ( $value as $k => $v ) {

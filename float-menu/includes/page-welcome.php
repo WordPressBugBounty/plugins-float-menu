@@ -1,282 +1,334 @@
 <?php
+/**
+ * The page of the 'Wow Plugins' menu: plugins, themes, Mac apps and websites of Wow-Company.
+ * The same file is in every plugin of Wow-Company (see class-wow-company.php).
+ */
 
 defined( 'ABSPATH' ) || exit;
 
-$logo    = plugin_dir_url( __FILE__ ) . 'assets/img/Wow-Company.png';
-$img_url = plugin_dir_url( __FILE__ ) . 'assets/img/';
+$wow_img_url = plugin_dir_url( __FILE__ ) . 'assets/img/';
 
-$wp_plugins = [
-	[
-		'free'    => 'https://wordpress.org/plugins/wp-coder/',
-		'pro'     => 'https://wpcoder.pro/',
-		'icon'    => 'wp-coder.png',
-		'title'   => 'WP Coder',
-		'content' => 'A profound WordPress plugin for directly incorporating custom HTML, CSS, and JavaScript codes into your WordPress pages.'
+// Links to the Mac apps: the visits from this page are counted by the app store.
+$wow_apps_utm = [
+	'utm_source'   => 'wp-plugin',
+	'utm_medium'   => 'admin',
+	'utm_campaign' => 'wow-company',
+];
+
+$wow_sections = [
+	'plugins'  => [
+		'title' => __( 'WordPress plugins', 'float-menu' ),
+		'items' => [
+			[
+				'title' => 'Float Menu',
+				'icon'  => 'float-menu.png',
+				'desc'  => __( 'Floating menus of any complexity, with live preview and templates.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/float-menu/',
+				'pro'   => 'https://wow-estore.com/item/float-menu-pro/',
+			],
+			[
+				'title' => 'Modal Window',
+				'icon'  => 'modal-windows.png',
+				'desc'  => __( 'Create and set up modal windows and popups in a few clicks.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/modal-window/',
+				'pro'   => 'https://wow-estore.com/item/wow-modal-windows-pro/',
+			],
+			[
+				'title' => 'Sticky Buttons',
+				'icon'  => 'sticky-buttons.png',
+				'desc'  => __( 'Floating buttons that stay in view and lead to pages and actions.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/sticky-buttons/',
+				'pro'   => 'https://wow-estore.com/item/sticky-buttons-pro/',
+			],
+			[
+				'title' => 'WP Coder',
+				'icon'  => 'wp-coder.png',
+				'desc'  => __( 'Add your own HTML, CSS and JavaScript to pages, posts and the whole site.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/wp-coder/',
+				'pro'   => 'https://wpcoder.pro/',
+			],
+			[
+				'title' => 'Hover Effects',
+				'icon'  => 'hover-effects.png',
+				'desc'  => __( 'Hover effects for images, buttons and other elements, without code.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/hover-effects/',
+			],
+			[
+				'title' => 'Side Menu',
+				'icon'  => 'side-menu.png',
+				'desc'  => __( 'Compact side navigation panels with attractive designs.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/side-menu-lite/',
+				'pro'   => 'https://wow-estore.com/item/side-menu-pro/',
+			],
+			[
+				'title' => 'Popup Box',
+				'icon'  => 'popup-box.png',
+				'desc'  => __( 'Popups with any content, triggers and display rules.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/popup-box/',
+				'pro'   => 'https://wow-estore.com/item/popup-box-pro/',
+			],
+			[
+				'title' => 'Button Generator',
+				'icon'  => 'button-generator.png',
+				'desc'  => __( 'Stylish responsive buttons with CSS effects and badges.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/button-generation/',
+				'pro'   => 'https://wow-estore.com/item/button-generator-pro/',
+			],
+			[
+				'title' => 'Floating Button',
+				'icon'  => 'floting-button.png',
+				'desc'  => __( 'Sticky floating buttons that perform any action on your site.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/floating-button/',
+				'pro'   => 'https://wow-estore.com/item/floating-button-pro/',
+			],
+			[
+				'title' => 'Bubble Menu',
+				'icon'  => 'bubble-menu.png',
+				'desc'  => __( 'A bright bubble menu for your WordPress site.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/bubble-menu/',
+				'pro'   => 'https://wow-estore.com/item/bubble-menu-pro/',
+			],
+			[
+				'title' => 'Calculator Builder',
+				'icon'  => 'calchub.png',
+				'desc'  => __( 'Build online calculators for your site.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/calculator-builder/',
+				'pro'   => 'https://calchub.xyz/downloads/calculator-builder-add-on/',
+			],
+			[
+				'title' => 'Counter Box',
+				'icon'  => 'counter-box.png',
+				'desc'  => __( 'Countdowns, counters and timers with a live preview.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/counter-box/',
+				'pro'   => 'https://wow-estore.com/item/counter-box-pro/',
+			],
+			[
+				'title' => 'HTML Editor for Contact Form 7',
+				'icon'  => 'HTML-Editor-CF7.png',
+				'desc'  => __( 'An HTML editor with code highlighting for Contact Form 7.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/cf7-coder/',
+			],
+			[
+				'title' => 'Herd Effects',
+				'icon'  => 'herd-effects.jpg',
+				'desc'  => __( 'Social proof popups and real-time notifications that motivate visitors to act.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/mwp-herd-effect/',
+				'pro'   => 'https://wow-estore.com/item/wow-herd-effects-pro/',
+			],
+			[
+				'title' => 'Buttons',
+				'icon'  => 'buttons.png',
+				'desc'  => __( 'Standard, floating, social sharing and print buttons.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/buttons/',
+				'pro'   => 'https://wow-estore.com/item/buttons-pro/',
+			],
+			[
+				'title' => 'Flexi Menu',
+				'icon'  => 'flexi-menu.svg',
+				'desc'  => __( 'Floating, vertical, dropdown and right-click menus.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/flexi-menu/',
+				'pro'   => 'https://wow-estore.com/item/flexi-menu-pro/',
+			],
+			[
+				'title' => 'Markdown Comment',
+				'icon'  => 'markdown-comment.png',
+				'desc'  => __( 'Markdown formatting in comments.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/plugins/markdown-comment/',
+			],
+			[
+				'title' => 'Viral Subscription',
+				'icon'  => 'viral-subscription.jpg',
+				'desc'  => __( 'Subscription forms with a viral effect.', 'float-menu' ),
+				'pro'   => 'https://codecanyon.net/item/viral-subscription-wordpress-plugin-for-creating-a-viral-optin-form/29897766',
+			],
+			[
+				'title' => 'Docsy',
+				'icon'  => 'docsy.png',
+				'desc'  => __( 'Online documentation for your products, services and projects.', 'float-menu' ),
+				'pro'   => 'https://codecanyon.net/item/docsy-wordpress-plugin-for-online-documentation/37768067',
+			],
+		],
 	],
-	[
-		'free'    => 'https://wordpress.org/plugins/float-menu/',
-		'pro'     => 'https://wow-estore.com/item/float-menu-pro/',
-		'icon'    => 'float-menu.png',
-		'title'   => 'Float menu',
-		'content' => 'The functional tool for the easy creation the attractive floating menus.'
+	'themes'   => [
+		'title' => __( 'WordPress themes', 'float-menu' ),
+		'items' => [
+			[
+				'title' => 'IKnowledgeBase',
+				'icon'  => 'IknowledgeBase.png',
+				'desc'  => __( 'A knowledge base theme for WordPress.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/themes/iknowledgebase/',
+				'pro'   => 'https://wow-estore.com/item/iknowledgebase-pro/',
+			],
+			[
+				'title' => 'Iknow',
+				'icon'  => 'iknow.svg',
+				'desc'  => __( 'A lightweight, minimalist and mobile-friendly theme.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/themes/iknow/',
+			],
+			[
+				'title' => 'KnowledgeCenter',
+				'icon'  => 'KnowledgeCenter.jpg',
+				'desc'  => __( 'A knowledge base, help desk, wiki or product documentation site.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/themes/knowledgecenter/',
+				'pro'   => 'https://wow-estore.com/item/knowledgecenter-pro/',
+			],
+			[
+				'title' => 'Monobase',
+				'icon'  => 'monobase.svg',
+				'desc'  => __( 'A fast, minimalist theme focused on typography and readability.', 'float-menu' ),
+				'free'  => 'https://wordpress.org/themes/monobase/',
+				'pro'   => 'https://wow-estore.com/item/monobase-pro/',
+			],
+			[
+				'title' => 'Doxy',
+				'icon'  => 'doxy.png',
+				'desc'  => __( 'A theme for knowledge bases, help desks and documentation.', 'float-menu' ),
+				'pro'   => 'https://wow-estore.com/item/doxy-wordpress-theme/',
+			],
+		],
 	],
-	[
-		'free'    => 'https://wordpress.org/plugins/floating-button/',
-		'pro'     => 'https://wow-estore.com/item/floating-button-pro/',
-		'icon'    => 'floting-button.png',
-		'title'   => 'Floating Button',
-		'content' => 'WordPress plugin designed to generate and manage sticky Floating Buttons, capable of performing any defined actions on your website. '
+	'mac-apps' => [
+		'title' => __( 'Mac apps for site owners', 'float-menu' ),
+		'desc'  => __( 'Native macOS utilities for auditing, monitoring and optimizing your sites. They run on your Mac, not on your server.', 'float-menu' ),
+		'more'  => 'https://www.glaze.app/@mononinja',
+		'items' => [
+			[
+				'title' => 'WordPress Recon',
+				'icon'  => 'WordPress-Recon.png',
+				'desc'  => __( 'See what your WordPress site reveals: version, theme, plugins and other public fingerprints.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/wordpress-recon-zBgB3y',
+			],
+			[
+				'title' => 'SEOInspector',
+				'icon'  => 'SEOInspector.png',
+				'desc'  => __( 'SEO checks: meta tags, structured data, Open Graph, backlinks, LLM mentions and more.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/seoinspector-FwJNp5',
+			],
+			[
+				'title' => 'SiteLens',
+				'icon'  => 'SiteLens.png',
+				'desc'  => __( 'Everything a URL can tell: headers, redirects, certificates, DNS and the technology stack.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/sitelens-Dw8vob',
+			],
+			[
+				'title' => 'LinkChecker',
+				'icon'  => 'LinkChecker.png',
+				'desc'  => __( 'Find broken links, missing images and redirect chains before your visitors do.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/linkchecker-qVMVv9',
+			],
+			[
+				'title' => 'Imagery',
+				'icon'  => 'Imagery.png',
+				'desc'  => __( 'Compress images and compare the result side by side.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/imagery-6MoowR',
+			],
+			[
+				'title' => 'SitePulse',
+				'icon'  => 'SitePulse.png',
+				'desc'  => __( 'Uptime monitoring with a notification the moment a site stops responding.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/sitepulse-CGEXg6',
+			],
+			[
+				'title' => 'GeoLens',
+				'icon'  => 'GeoLens.png',
+				'desc'  => __( 'See your site as visitors from any country see it: content, redirects and prices.', 'float-menu' ),
+				'app'   => 'https://www.glaze.app/app/geolens-p9eAgc',
+			],
+		],
 	],
-	[
-		'free'    => 'https://wordpress.org/plugins/side-menu-lite/',
-		'pro'     => 'https://wow-estore.com/item/side-menu-pro/',
-		'icon'    => 'side-menu.png',
-		'title'   => 'Side Menu',
-		'content' => 'Create compact navigation panels with attractive designs.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/sticky-buttons/',
-		'pro'     => 'https://wow-estore.com/item/sticky-buttons-pro/',
-		'icon'    => 'sticky-buttons.png',
-		'title'   => 'Sticky Buttons',
-		'content' => 'Quickly create informative floating buttons that will always be within the user’s visibility, increasing his attention and providing quick access to the necessary pages of the site or action.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/calculator-builder/',
-		'pro'     => 'https://calchub.xyz/downloads/calculator-builder-add-on/',
-		'icon'    => 'calchub.png',
-		'title'   => 'Calculator Builder',
-		'content' => 'A simple way to create an online calculator.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/bubble-menu/',
-		'pro'     => 'https://wow-estore.com/item/sticky-buttons-pro/',
-		'icon'    => 'bubble-menu.png',
-		'title'   => 'Bubble Menu ',
-		'content' => 'Create a bright bubble menu on your WordPress site.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/popup-box/',
-		'pro'     => 'https://wow-estore.com/item/popup-box-pro/',
-		'icon'    => 'popup-box.png',
-		'title'   => 'Popup Box',
-		'content' => 'Popup Box Pro – the WordPress plugin for creating awesome popups with any content.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/modal-window/',
-		'pro'     => 'https://wow-estore.com/item/wow-modal-windows-pro/',
-		'icon'    => 'modal-windows.png',
-		'title'   => 'Modal Windows',
-		'content' => 'Designed to ease the process of creating and setting the modal windows on the WordPress site.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/mwp-herd-effect/',
-		'pro'     => 'https://wow-estore.com/item/wow-herd-effects-pro/',
-		'icon'    => 'herd-effects.jpg',
-		'title'   => 'Herd Effects',
-		'content' => 'Designed to create a “sense of queue” or “herd effect”, motivating the visitors of the page to perform any actions.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/counter-box/',
-		'pro'     => 'https://wow-estore.com/item/counter-box-pro/',
-		'icon'    => 'counter-box.png',
-		'title'   => 'Counter Box',
-		'content' => 'Quickly and easily create countdowns, counters, and timers with a live preview.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/button-generation/',
-		'pro'     => 'https://wow-estore.com/item/button-generator-pro/',
-		'icon'    => 'button-generator.png',
-		'title'   => 'Button Generator',
-		'content' => 'The Button Generator plugin allows you to create stylish responsive buttons with a variety of CSS effects and informational badges.'
-	],
-	[
-		'free'    => '',
-		'pro'     => 'https://codecanyon.net/item/viral-subscription-wordpress-plugin-for-creating-a-viral-optin-form/29897766',
-		'icon'    => 'viral-subscription.jpg',
-		'title'   => 'Viral Subscription',
-		'content' => 'The WordPress plugin Viral Subscriptions allows you to create unlimited subscription forms with a viral effect.'
-	],
-	[
-		'free'    => '',
-		'pro'     => 'https://codecanyon.net/item/docsy-wordpress-plugin-for-online-documentation/37768067',
-		'icon'    => 'docsy.png',
-		'title'   => 'Docsy',
-		'content' => 'WordPress plugin Docsy helps you create and manage the online documentation for your products, services, and projects.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/cf7-coder/',
-		'pro'     => '',
-		'icon'    => 'HTML-Editor-CF7.png',
-		'title'   => 'HTML Editor for Contact Form 7',
-		'content' => 'Add HTML editor to Contact Form 7 with code highlighter.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/markdown-comment/',
-		'pro'     => '',
-		'icon'    => 'markdown-comment.png',
-		'title'   => 'Markdown Comment',
-		'content' => 'Adds the ability to use Markdown formatting in comment.'
-	],
-	[
-		'free'    => 'https://wordpress.org/plugins/mwp-skype/',
-		'pro'     => 'https://wow-estore.com/item/wow-skype-buttons-pro/',
-		'icon'    => 'skype.png',
-		'title'   => 'Skype Buttons',
-		'content' => 'Add on a site the Skype buttons with adjustable functionality and display options.'
+	'websites' => [
+		'title' => __( 'Websites', 'float-menu' ),
+		'items' => [
+			[
+				'title' => 'CalcHub',
+				'icon'  => 'calchub.png',
+				'desc'  => __( 'Find the right online calculator: finance, health, math and more.', 'float-menu' ),
+				'site'  => 'https://calchub.xyz/',
+			],
+			[
+				'title' => 'WPCalc',
+				'icon'  => 'wpcalc.png',
+				'desc'  => __( 'Online calculators and converters for everyday tasks.', 'float-menu' ),
+				'site'  => 'https://wpcalc.com/en/',
+			],
+		],
 	],
 ];
 
-$wp_themes = [
-	[
-		'free'    => '',
-		'pro'     => 'https://wow-estore.com/item/doxy-wordpress-theme/',
-		'icon'    => 'doxy.png',
-		'title'   => 'Doxy',
-		'content' => 'Doxy is a WordPress theme designed for creating a knowledge base, help desk website, and more.'
-	],
-	[
-		'free'    => 'https://wordpress.org/themes/iknowledgebase/',
-		'pro'     => 'https://wow-estore.com/item/iknowledgebase-pro/',
-		'icon'    => 'IknowledgeBase.png',
-		'title'   => 'IKnowledgeBase',
-		'content' => 'WordPress Knowledge Base Theme.'
-	],
-	[
-		'free'    => 'https://wordpress.org/themes/knowledgecenter/',
-		'pro'     => 'https://wow-estore.com/item/knowledgecenter-pro/',
-		'icon'    => 'KnowledgeCenter.jpg',
-		'title'   => 'KnowledgeCenter',
-		'content' => 'WordPress Theme for easily create a knowledge base, help desk, support, wiki or site with products documentations.'
-	],
-];
-
-$sites = [
-	[
-		'link'    => 'https://calchub.xyz/',
-		'icon'    => 'calchub.png',
-		'title'   => 'CalcHub',
-		'content' => 'Make it easy for you to navigate and find the right online calculator for your needs. We offer a wide variety of calculators in categories such as finance, health, math, and more.'
-	],
-	[
-		'link'    => 'https://wpcalc.com/en/home/',
-		'icon'    => 'wpcalc.png',
-		'title'   => 'WPCalc',
-		'content' => 'Collection of online calculators and converters for various applications.'
-	],
-];
+$wow_new_tab = '<span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'float-menu' ) . '</span>';
 
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 ?>
 
-    <div class="wrap full-width-layout wpie-page">
+    <div class="wrap wow-company">
 
-        <header class="wpie-page__header">
-
-            <div class="wpie-badge">
-                <img src="<?php
-				echo esc_url( $logo ); ?>" alt="Wow-Company Logo">
-            </div>
-
-            <h1>Wow-Company</h1>
-
-            <p class="about-text">
-                Wow-Company is not a company in the literal sense. These different projects and WordPress Plugins are
-                collected under one umbrella, which decided to call Wow-Company. At first, it all started as a hobby,
-                and
-                then it turned into an interesting daily job. </p>
-
+        <header class="wow-company__header">
+            <img class="wow-company__logo" src="<?php echo esc_url( $wow_img_url . 'Wow-Company.png' ); ?>" width="56" height="56" alt="">
+            <h1 class="wow-company__title">Wow-Company</h1>
+            <p class="wow-company__intro">
+				<?php esc_html_e( 'WordPress plugins, themes and Mac apps for site owners. It started as a hobby and turned into a daily job.', 'float-menu' ); ?>
+            </p>
+            <nav class="wow-company__nav" aria-label="<?php esc_attr_e( 'Sections', 'float-menu' ); ?>">
+				<?php foreach ( $wow_sections as $wow_key => $wow_section ) : ?>
+                    <a href="#wow-<?php echo esc_attr( $wow_key ); ?>">
+						<?php echo esc_html( $wow_section['title'] ); ?>
+                        <span><?php echo absint( count( $wow_section['items'] ) ); ?></span>
+                    </a>
+				<?php endforeach; ?>
+            </nav>
         </header>
 
-        <div class="wpie-page__content">
-            <h2>WordPress plugins</h2>
-            <div class="item-cards">
-				<?php foreach ( $wp_plugins as $plugin ): ?>
-                    <div class="item-card">
-                        <div class="item-img">
-                            <img src="<?php echo esc_url( $img_url . '/' . $plugin['icon'] ); ?>">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-title">
-								<?php echo esc_html( $plugin['title'] ); ?></div>
-                            <div class="item-links">
-								<?php if ( ! empty( $plugin['free'] ) ) : ?>
-                                    <a href="<?php echo esc_url( $plugin['free'] ); ?>">Free</a>
+		<?php foreach ( $wow_sections as $wow_key => $wow_section ) : ?>
+            <section class="wow-company__section" id="wow-<?php echo esc_attr( $wow_key ); ?>" aria-labelledby="wow-<?php echo esc_attr( $wow_key ); ?>-title">
+                <h2 class="wow-company__section-title" id="wow-<?php echo esc_attr( $wow_key ); ?>-title"><?php echo esc_html( $wow_section['title'] ); ?></h2>
+				<?php if ( ! empty( $wow_section['desc'] ) ) : ?>
+                    <p class="wow-company__section-desc"><?php echo esc_html( $wow_section['desc'] ); ?></p>
+				<?php endif; ?>
+
+                <div class="wow-company__cards">
+					<?php foreach ( $wow_section['items'] as $wow_item ) : ?>
+                        <article class="wow-card">
+                            <div class="wow-card__head">
+                                <img class="wow-card__icon" src="<?php echo esc_url( $wow_img_url . $wow_item['icon'] ); ?>" width="48" height="48" alt="" loading="lazy">
+                                <h3 class="wow-card__title"><?php echo esc_html( $wow_item['title'] ); ?></h3>
+                            </div>
+                            <p class="wow-card__desc"><?php echo esc_html( $wow_item['desc'] ); ?></p>
+                            <div class="wow-card__links">
+								<?php if ( ! empty( $wow_item['free'] ) ) : ?>
+                                    <a href="<?php echo esc_url( $wow_item['free'] ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'WordPress.org', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
 								<?php endif; ?>
-								<?php if ( ! empty( $plugin['pro'] ) ) : ?>
-                                    <a href="<?php echo esc_url( $plugin['pro'] ); ?>" target="_blank">Pro</a>
+								<?php if ( ! empty( $wow_item['pro'] ) ) : ?>
+                                    <a href="<?php echo esc_url( $wow_item['pro'] ); ?>" target="_blank" rel="noopener" class="is-pro">
+										<?php esc_html_e( 'Pro version', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
+								<?php endif; ?>
+								<?php if ( ! empty( $wow_item['app'] ) ) : ?>
+                                    <a href="<?php echo esc_url( add_query_arg( $wow_apps_utm, $wow_item['app'] ) ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'View app', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
+                                    <span class="wow-card__badge"><?php esc_html_e( 'macOS', 'float-menu' ); ?></span>
+								<?php endif; ?>
+								<?php if ( ! empty( $wow_item['site'] ) ) : ?>
+                                    <a href="<?php echo esc_url( $wow_item['site'] ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'Visit site', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
 								<?php endif; ?>
                             </div>
-                        </div>
-                        <div class="item-description">
-							<?php echo esc_html( $plugin['content'] ); ?>
-                        </div>
+                        </article>
+					<?php endforeach; ?>
+                </div>
 
-                    </div>
+				<?php if ( ! empty( $wow_section['more'] ) ) : ?>
+                    <p class="wow-company__more">
+                        <a href="<?php echo esc_url( add_query_arg( $wow_apps_utm, $wow_section['more'] ) ); ?>" target="_blank" rel="noopener">
+							<?php esc_html_e( 'See all apps', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                        </a>
+                    </p>
+				<?php endif; ?>
+            </section>
+		<?php endforeach; ?>
 
-				<?php endforeach; ?>
-
-            </div>
-
-            <h2>WordPress themes</h2>
-            <div class="item-cards">
-				<?php
-				foreach ( $wp_themes as $theme ): ?>
-                    <div class="item-card">
-                        <div class="item-img">
-                            <img src="<?php echo esc_url( $img_url . '/' . $theme['icon'] ); ?>">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-title">
-								<?php echo esc_html( $theme['title'] ); ?></div>
-                            <div class="item-links">
-								<?php if ( ! empty( $theme['free'] ) ) : ?>
-                                    <a href="<?php echo esc_url( $theme['free'] ); ?>">Free</a>
-								<?php endif; ?>
-								<?php if ( ! empty( $theme['pro'] ) ) : ?>
-                                    <a href="#">Pro</a>
-								<?php endif; ?>
-                            </div>
-                        </div>
-                        <div class="item-description">
-							<?php echo esc_html( $theme['content'] ); ?>
-                        </div>
-
-                    </div>
-
-				<?php
-				endforeach; ?>
-
-            </div>
-
-            <h2>WebSites</h2>
-            <div class="item-cards">
-				<?php
-				foreach ( $sites as $site ): ?>
-                    <div class="item-card">
-                        <div class="item-img">
-                            <img src="<?php echo esc_url( $img_url . '/' . $site['icon'] ); ?>">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-title">
-								<?php echo esc_html( $site['title'] ); ?></div>
-                            <div class="item-links">
-								<?php if ( ! empty( $site['link'] ) ) : ?>
-                                    <a href="<?php echo esc_url( $site['link'] ); ?>">Go to Site</a>
-								<?php endif; ?>
-                            </div>
-                        </div>
-                        <div class="item-description">
-							<?php echo esc_html( $site['content'] ); ?>
-                        </div>
-
-                    </div>
-
-				<?php endforeach; ?>
-
-            </div>
-
-        </div>
     </div>
 <?php
-// phpcs:enable

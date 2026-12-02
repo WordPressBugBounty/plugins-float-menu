@@ -1,0 +1,186 @@
+// Live preview of the menu: a split view on wide screens (admin/assets/js/7.preview.js)
+
+.wpie-preview-toggle {
+  display: none !important;
+}
+
+.wpie-preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background-color: #ffffff;
+  box-shadow: var(--wpie-shadow-small);
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media screen and (max-width: 1199px) {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .wpie-sidebar .wpie-title {
+    align-items: center;
+
+    .wpie-preview-toggle {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 4px;
+      margin-inline-start: auto;
+    }
+  }
+
+  .wpie-preview-toggle .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+
+  .wpie-settings__wrapper.has-preview {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 36%, 560px);
+
+    .wpie-settings__sidebar {
+      position: sticky;
+      top: 52px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      // Set by the preview script to the visible height of the window.
+      height: var(--wpie-preview-height, calc(100vh - 72px));
+      box-sizing: border-box;
+    }
+
+    // A compact 'Publish' box: status and Save. The other fields are still saved.
+    .wpie-sidebar .wpie-fields__box > .wpie-field:not(.wpie-state-field),
+    .wpie-state__hint {
+      display: none;
+    }
+
+    .wpie-settings__sidebar > .wpie-sidebar:first-child {
+      position: static;
+      flex-shrink: 0;
+    }
+
+    // The 'Pro version' box of the free version: the room is for the preview.
+    .wpie-sidebar-features {
+      display: none;
+    }
+
+    .wpie-preview {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.wpie-preview {
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 6px;
+    padding-inline: 12px 8px;
+    border-bottom: 2px solid rgba(var(--wpie-rgb-blurple), 0.05);
+  }
+
+  &__title {
+    margin-inline-end: auto;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__devices {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+  }
+
+  &__devices button,
+  &__refresh {
+    padding: 4px 6px;
+    border: 0;
+    background-color: #ffffff;
+    color: #50575e;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &__devices button[aria-pressed="true"] {
+    background-color: rgb(var(--wpie-rgb-blurple));
+    color: #ffffff;
+  }
+
+  &__refresh {
+    border-radius: 4px;
+
+    &:hover {
+      background-color: #f0f0f1;
+    }
+  }
+
+  &__devices button:focus-visible,
+  &__refresh:focus-visible {
+    outline: 2px solid var(--wpie-color-blue);
+    outline-offset: -2px;
+  }
+
+  &.is-loading &__refresh .dashicons {
+    animation: wpie-preview-spin 1s linear infinite;
+  }
+
+  &__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 240px;
+    overflow: hidden;
+    background: #eceef1;
+
+    // The frames are positioned and scaled by the script: not mirrored in RTL.
+    iframe {
+      position: absolute;
+      border: 0;
+      background-color: #ffffff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      /*rtl:ignore*/
+      transform-origin: 0 0;
+      opacity: 0;
+      pointer-events: none;
+
+      &.is-active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  &[data-device="mobile"] &__stage iframe {
+    border-radius: 24px;
+  }
+
+  &__status {
+    margin: 0;
+    padding: 6px 12px;
+    border-top: 1px solid #f0f0f1;
+    font-size: 12px;
+    color: #646970;
+  }
+}
+
+// The icon is not mirrored in RTL, so neither is its rotation.
+@keyframes wpie-preview-spin {
+  to {
+    /*rtl:ignore*/
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpie-preview.is-loading .wpie-preview__refresh .dashicons {
+    animation: none;
+  }
+}

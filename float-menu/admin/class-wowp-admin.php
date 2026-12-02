@@ -17,6 +17,7 @@ namespace FloatMenuLite;
 use FloatMenuLite\Admin\AdminActions;
 use FloatMenuLite\Admin\Dashboard;
 use FloatMenuLite\Admin\Demo;
+use FloatMenuLite\Admin\Preview;
 use FloatMenuLite\Admin\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +27,7 @@ class WOWP_Admin {
 		Dashboard::init();
 		AdminActions::init();
 		Demo::init();
+		Preview::init();
 
 		add_action( 'wp_ajax_' . WOWP_Plugin::PREFIX . '_ajax_settings', [ Settings::class, 'save_item' ] );
 		add_action( WOWP_Plugin::PREFIX . '_admin_header_links', [ $this, 'plugin_links' ] );
@@ -34,31 +36,25 @@ class WOWP_Admin {
 	}
 
 	public function plugin_links(): void {
+		// The links of the plugin: help first, the rating last. A link without a URL in the plugin header is not shown.
 		$links = [
-			'change' => __( 'Check for Updates', 'float-menu' ),
-			'rating' => __( 'Rate Us', 'float-menu',  ),
-			'pro'    => __( 'Pro Plugin', 'float-menu' ),
-			'docs'   => __( 'Documentation', 'float-menu' ),
-			'demo'   => __( 'Pro Demo', 'float-menu' ),
+			'docs'    => __( 'Documentation', 'float-menu' ),
+			'change'  => __( 'Changelog', 'float-menu' ),
+			'support' => __( 'Support', 'float-menu' ),
+			'rating'  => __( 'Rate us', 'float-menu' ),
 		];
 
 		echo '<div class="wpie-links">';
 
-		$i = 1;
 		foreach ( $links as $slug => $title ) {
-
 			$link = WOWP_Plugin::info( $slug );
 			if ( empty( $link ) ) {
 				continue;
 			}
 
-			if ( $i % 3 === 0 ) {
-				echo '<span class="wpie-links-divider">|</span>';
-			}
-
-			echo '<a href="' . esc_url( $link ) . '" class="wowp-link-' . esc_attr( $slug ) . '" target="_blank">' . esc_html( $title ) . '</a>';
-
-			$i ++;
+			$star = $slug === 'rating' ? '<span class="wowp-link-star" aria-hidden="true">★</span>' : '';
+			echo '<a href="' . esc_url( $link ) . '" class="wowp-link-' . esc_attr( $slug ) . '" target="_blank" rel="noopener">' . $star . esc_html( $title ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $star is a fixed string.
+			     . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'float-menu' ) . '</span></a>';
 		}
 
 		echo '</div>';

@@ -17,6 +17,7 @@ namespace FloatMenuLite;
 use FloatMenuLite\Admin\DBManager;
 use FloatMenuLite\Publish\Conditions;
 use FloatMenuLite\Publish\Display;
+use FloatMenuLite\Publish\Icons;
 use FloatMenuLite\Publish\Maker;
 use FloatMenuLite\Publish\Singleton;
 
@@ -40,7 +41,6 @@ class WOWP_Public {
 		$handle          = WOWP_Plugin::SLUG;
 		$assets          = plugin_dir_url( __FILE__ ) . 'assets/';
 		$assets          = apply_filters( WOWP_Plugin::PREFIX . '_frontend_assets', $assets ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
-		$version         = WOWP_Plugin::info( 'version' );
 		$url_fontawesome = WOWP_Plugin::url() . 'vendors/fontawesome/css/all.min.css';
 
 		$this->check_shortcode();
@@ -51,12 +51,13 @@ class WOWP_Public {
 
 
 		if ( ! empty( $args ) ) {
-			wp_enqueue_style( $handle, $assets . 'css/style' . $this->prefix . '.css', [], $version, $media = 'all' );
-			wp_enqueue_script( $handle, $assets . 'js/floatMenu' . $this->prefix . '.js', array( 'jquery' ), $version,
+			wp_enqueue_style( $handle, $assets . 'css/style' . $this->prefix . '.css', [], WOWP_Plugin::asset_version( $assets . 'css/style' . $this->prefix . '.css' ), $media = 'all' );
+			wp_enqueue_script( $handle, $assets . 'js/floatMenu' . $this->prefix . '.js', [], WOWP_Plugin::asset_version( $assets . 'js/floatMenu' . $this->prefix . '.js' ),
 				true );
 
 			foreach ( $args as $id => $param ) {
-				if ( empty( $param['fontawesome'] ) ) {
+				// Icons are inline SVG: the Font Awesome stylesheet is loaded only when a menu still needs it.
+				if ( is_array( $param ) && Icons::needs_font( $param ) ) {
 					wp_enqueue_style( $handle . '-fontawesome', $url_fontawesome, null, '7.1' );
 				}
 			}
@@ -138,11 +139,10 @@ class WOWP_Public {
 		$handle          = WOWP_Plugin::SLUG;
 		$assets          = plugin_dir_url( __FILE__ ) . 'assets/';
 		$assets          = apply_filters( WOWP_Plugin::PREFIX . '_frontend_assets', $assets ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
-		$version         = WOWP_Plugin::info( 'version' );
 		$url_fontawesome = WOWP_Plugin::url() . 'vendors/fontawesome/css/all.min.css';
 
-		wp_enqueue_style( $handle, $assets . 'css/style' . $this->prefix . '.css', [], $version, $media = 'all' );
-		wp_enqueue_script( $handle, $assets . 'js/floatMenu' . $this->prefix . '.js', array( 'jquery' ), $version,
+		wp_enqueue_style( $handle, $assets . 'css/style' . $this->prefix . '.css', [], WOWP_Plugin::asset_version( $assets . 'css/style' . $this->prefix . '.css' ), $media = 'all' );
+		wp_enqueue_script( $handle, $assets . 'js/floatMenu' . $this->prefix . '.js', [], WOWP_Plugin::asset_version( $assets . 'js/floatMenu' . $this->prefix . '.js' ),
 			true );
 
 		$shortcodes = '';
@@ -150,7 +150,7 @@ class WOWP_Public {
 
 		foreach ( $args as $id => $param ) {
 
-			if ( empty( $param['fontawesome'] ) ) {
+			if ( is_array( $param ) && Icons::needs_font( $param ) ) {
 				wp_enqueue_style( $handle . '-fontawesome', $url_fontawesome, null, '7.1' );
 			}
 
@@ -172,7 +172,11 @@ class WOWP_Public {
 			$singleton = Singleton::getInstance();
 			foreach ( $results as $result ) {
 				$param = maybe_unserialize( $result->param );
-				if ( Display::init( $result->id, $param ) === true && Conditions::init( $result ) === true ) {
+				if ( Conditions::init( $result ) !== true ) {
+					continue;
+				}
+
+				if ( Display::init( $result->id, $param ) === true ) {
 					$singleton->setValue( $result->id, $param );
 				}
 			}

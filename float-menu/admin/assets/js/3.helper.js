@@ -165,7 +165,7 @@ jQuery(document).ready(function ($) {
                 let attachment = custom_uploader.state().get('selection').first().toJSON();
 
                 // Send the attachment URL to our custom input field.
-                $(input).val(attachment.url);
+                $(input).val(attachment.url).trigger('change');
 
                 $('#wpie-items-list .wpie-item').wowFloatMenuLiveBuilder();
             });

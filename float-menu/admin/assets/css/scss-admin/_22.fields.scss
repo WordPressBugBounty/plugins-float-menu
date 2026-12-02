@@ -1,0 +1,39 @@
+// Fields: columns by the width of the form, checkbox labels, fields switched off
+
+// The number of columns follows the width of the form (narrower with the live preview), not of the window.
+.wpie-settings__main .wpie-fields {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+
+  &.is-column {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+// The label of a checkbox stays on one line inside its box.
+.wpie-field__label:has(input[type=checkbox]) {
+  min-width: 0;
+
+  > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// A field switched off by the checkbox in its title is shown as inactive, not hidden.
+.wpie-field:has(.has-checked .wpie-field__title-label) {
+  .wpie-field__label,
+  .wp-picker-container {
+    visibility: visible;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+.wpie-field:has(.has-checked .wpie-field__title-label input:checked) {
+  .wpie-field__label,
+  .wp-picker-container {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

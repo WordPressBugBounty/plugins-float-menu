@@ -66,7 +66,6 @@ class Dashboard {
 		do_action( WOWP_Plugin::PREFIX . '_admin_load_assets' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 
 		$slug       = WOWP_Plugin::SLUG;
-		$version    = WOWP_Plugin::info( 'version' );
 		$assets_url = WOWP_Plugin::url() . 'admin/assets/';
 
 		$styles = DashboardHelper::get_files( 'assets/css' );
@@ -75,7 +74,7 @@ class Dashboard {
 			foreach ( $styles as $key => $style ) {
 				$name = $style['file'];
 				$file = $key . '.' . $name;
-				wp_enqueue_style( $slug . '-admin-' . $name, $assets_url . 'css/' . $file . '.css', null, $version );
+				wp_enqueue_style( $slug . '-admin-' . $name, $assets_url . 'css/' . $file . '.css', null, WOWP_Plugin::asset_version( $assets_url . 'css/' . $file . '.css' ) );
 				wp_style_add_data($slug . '-admin-' . $name, 'rtl', 'replace');
 			}
 		}
@@ -85,13 +84,20 @@ class Dashboard {
 			foreach ( $scripts as $key => $script ) {
 				$name = $script['file'];
 				$file = $key . '.' . $name;
-				wp_enqueue_script( $slug . '-admin-' . $name, $assets_url . 'js/' . $file . '.js', [ 'jquery' ], $version, true );
+				wp_enqueue_script( $slug . '-admin-' . $name, $assets_url . 'js/' . $file . '.js', [ 'jquery' ], WOWP_Plugin::asset_version( $assets_url . 'js/' . $file . '.js' ), true );
 				if ( $name === 'general' ) {
 					wp_localize_script( $slug . '-admin-' . $name, 'wowp_ajax_object', array(
 						'url'   => admin_url( 'admin-ajax.php' ),
 						'security' => wp_create_nonce( WOWP_Plugin::PREFIX . '_settings' ),
                         'action' => WOWP_Plugin::PREFIX . '_ajax_settings',
                         'prefix' => WOWP_Plugin::PREFIX,
+                        'i18n'   => [
+	                        'saveError'      => __( 'The changes were not saved. Please try again.', 'float-menu' ),
+	                        'sessionExpired' => __( 'Your session has expired. Copy your changes, reload the page and save again.', 'float-menu' ),
+	                        'networkError'   => __( 'The changes were not saved: no connection to the server.', 'float-menu' ),
+	                        'insert'         => __( 'Insert', 'float-menu' ),
+                        ],
+                        'preview' => Preview::script_data(),
 					) );
 				}
 			}

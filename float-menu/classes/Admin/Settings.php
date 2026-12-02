@@ -75,10 +75,20 @@ class Settings {
 
 		$settings = apply_filters( WOWP_Plugin::PREFIX . '_save_settings', $param ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 
+		// Status switch in the sidebar: live / test / off. The 'status' and 'mode' keys are kept for older forms.
+		if ( isset( $info['menu_state'] ) ) {
+			$state  = sanitize_key( $info['menu_state'] );
+			$status = $state === 'off' ? 1 : 0;
+			$mode   = $state === 'test' ? 1 : 0;
+		} else {
+			$status = isset( $info['status'] ) ? 1 : 0;
+			$mode   = isset( $info['mode'] ) ? 1 : 0;
+		}
+
 		$data    = [
 			'title'  => isset( $info['title'] ) ? sanitize_text_field( wp_unslash( $info['title'] ) ) : '',
-			'status' => isset( $info['status'] ) ? 1 : 0,
-			'mode'   => isset( $info['mode'] ) ? 1 : 0,
+			'status' => $status,
+			'mode'   => $mode,
 			'tag'    => isset( $info['tag'] ) ? sanitize_text_field( wp_unslash( $info['tag'] ) ) : '',
 			'param'  => maybe_serialize( $settings ),
 		];

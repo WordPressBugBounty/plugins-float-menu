@@ -40,5 +40,5 @@ $id    = $options['id'] ?? '';
 </form>
 <?php
 
-$text = __( 'Item Saved', 'float-menu' );
+$text = __( 'Changes saved', 'float-menu' );
 echo '<div class="wpie-notice notice notice-success">' . esc_html( $text ) . '</div>';

@@ -1,0 +1,139 @@
+// 'Upgrade to Pro' page of the free version: Free vs Pro (admin/pages/6.pro.php)
+
+.wowp-pro-compare {
+  margin-block-start: 2.5rem;
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #101828;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+    border: 1px solid #e2e4e7;
+    border-radius: 0.35rem;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+
+    th,
+    td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #f0f0f1;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: start;
+      vertical-align: top;
+    }
+
+    tbody:last-child tr:last-child {
+      th,
+      td {
+        border-bottom: 0;
+      }
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: #f9fafb;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #50575e;
+    }
+
+    tbody th {
+      width: 50%;
+      font-weight: 500;
+      color: var(--wpie-color-dark);
+    }
+
+    td {
+      width: 25%;
+      color: #3c434a;
+    }
+
+    .is-pro {
+      background-color: rgba(var(--wpie-rgb-blurple), 0.03);
+    }
+
+    thead .is-pro {
+      color: rgb(var(--wpie-rgb-blurple));
+    }
+
+    .dashicons-yes {
+      color: var(--wpie-color-success);
+    }
+
+    .dashicons-minus {
+      color: #a7aaad;
+    }
+
+    .wpie-template__badge {
+      margin-inline-start: 6px;
+      vertical-align: 1px;
+    }
+  }
+
+  // The name of a section: a row over the three columns (over the 'tbody th' of the table).
+  &__table &__section th {
+    padding-block: 14px 8px;
+    border-bottom: 1px solid #e2e4e7;
+    background-color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    color: #101828;
+  }
+
+  &__note {
+    margin: 0.75rem 0 0;
+    font-size: 13px;
+    color: #646970;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
+
+    .button-link {
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--wpie-color-dark);
+
+      &:hover {
+        color: rgb(var(--wpie-rgb-blurple));
+      }
+    }
+  }
+}
+
+// The same button as in the 'Unlock PRO Features' box.
+.wowp-pro-compare__cta .button-primary {
+  padding: 10px 20px;
+  border-radius: 5px;
+  background: rgb(var(--wpie-rgb-blurple));
+  border-color: rgb(var(--wpie-rgb-blurple));
+  font-weight: bold;
+  color: #ffffff;
+
+  &:hover,
+  &:focus {
+    background: rgb(var(--wpie-rgb-blue));
+    border-color: rgb(var(--wpie-rgb-blue));
+    color: #ffffff;
+  }
+}

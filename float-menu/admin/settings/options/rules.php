@@ -8,6 +8,7 @@ $args = [
 	'rules' => [
 		'title' => __( 'Display Rules', 'float-menu' ),
 		'icon'  => 'wpie_icon-roadmap',
+		'desc'  => __( 'Everywhere: on all pages of the site. Shortcode: only where the shortcode is placed. Rules by page types, posts, categories, tags, WooCommerce pages, visitors and schedule are available in Float Menu Pro.', 'float-menu' ),
 		[
 			'show' => [
 				'type'  => 'select',
@@ -24,23 +25,17 @@ $args = [
 	],
 
 	'responsive' => [
-		'title' => __( 'Responsive Visibility', 'float-menu' ),
+		'title' => __( 'Devices & Screen Size', 'float-menu' ),
 		'icon'  => 'wpie_icon-laptop-mobile',
+		'desc'  => __( 'The screen width is checked in the browser, so it works with page caching.', 'float-menu' ),
 		[
-			'mobile_rules_on' => [
-				'type'  => 'checkbox',
-				'title' => __( 'Mobile Rules', 'float-menu' ),
-				'label' => __( 'Enable', 'float-menu' ),
-			],
-		],
-		[
-
 			'mobile' => [
 				'type'  => 'number',
 				'title' => [
-					'label'  => __( 'Hide on smaller screens', 'float-menu' ),
-					'name'   => 'mobile_on',
-					'toggle' => true,
+					'label'   => __( 'Hide below', 'float-menu' ),
+					'name'    => 'mobile_on',
+					'toggle'  => true,
+					'tooltip' => __( 'The menu is hidden on screens up to this width.', 'float-menu' ),
 				],
 				'val'   => 480,
 				'addon' => 'px',
@@ -49,27 +44,27 @@ $args = [
 			'desktop' => [
 				'type'  => 'number',
 				'title' => [
-					'label'  => __( 'Hide on larger screens', 'float-menu' ),
-					'name'   => 'desktop_on',
-					'toggle' => true,
+					'label'   => __( 'Hide above', 'float-menu' ),
+					'name'    => 'desktop_on',
+					'toggle'  => true,
+					'tooltip' => __( 'The menu is hidden on screens from this width.', 'float-menu' ),
 				],
 				'val'   => 1024,
 				'addon' => 'px'
 			],
 		],
-
-
 	],
 
 	'other' => [
-		'title' => __( 'Other', 'float-menu' ),
+		'title' => __( 'Assets', 'float-menu' ),
 		'icon'  => 'wpie_icon-gear',
 		[
 			'fontawesome' => [
-				'type'  => 'checkbox',
-				'title' => __( 'Disable Font Awesome Icon', 'float-menu' ),
-				'val'   => 0,
-				'label' => __( 'Disable', 'float-menu' ),
+				'type'    => 'checkbox',
+				'title'   => __( 'Font Awesome', 'float-menu' ),
+				'val'     => 0,
+				'label'   => __( "Don't load", 'float-menu' ),
+				'tooltip' => __( 'Icons are inline SVG; the Font Awesome stylesheet is loaded only when a menu still needs it. Switch this on if your theme already loads Font Awesome.', 'float-menu' ),
 			],
 		],
 	],

@@ -147,8 +147,54 @@ $args = [
 				'addon' => __( 'ms', 'float-menu' ),
 			],
 
+			'mobile_rules_on' => [
+				'type'    => 'checkbox',
+				'title'   => __( 'Tap to Show Label', 'float-menu' ),
+				'label'   => __( 'Enable', 'float-menu' ),
+				'tooltip' => __( 'On touch devices, the first tap shows the label and the second tap opens the link.', 'float-menu' ),
+			],
 
-		]
+
+		],
+		[
+			'menu_color' => [
+				'type'  => 'text',
+				'title' => __( 'Items Color', 'float-menu' ),
+				'val'   => '#ffffff',
+				'tooltip' => __( 'Colors of the items that use the menu colors (the Colors option on the Style tab of an item).', 'float-menu' ),
+				'atts'  => [
+					'class'              => 'wpie-color',
+					'data-alpha-enabled' => 'true',
+				],
+			],
+			'menu_hcolor' => [
+				'type'  => 'text',
+				'title' => __( 'Items Hover Color', 'float-menu' ),
+				'val'   => '#ffffff',
+				'atts'  => [
+					'class'              => 'wpie-color',
+					'data-alpha-enabled' => 'true',
+				],
+			],
+			'menu_bcolor' => [
+				'type'  => 'text',
+				'title' => __( 'Items Background', 'float-menu' ),
+				'val'   => '#184c72',
+				'atts'  => [
+					'class'              => 'wpie-color',
+					'data-alpha-enabled' => 'true',
+				],
+			],
+			'menu_hbcolor' => [
+				'type'  => 'text',
+				'title' => __( 'Items Hover Background', 'float-menu' ),
+				'val'   => '#184c72',
+				'atts'  => [
+					'class'              => 'wpie-color',
+					'data-alpha-enabled' => 'true',
+				],
+			],
+		],
 	],
 
 	'size' => [
@@ -191,8 +237,9 @@ $args = [
 		[
 			'mobilieScreen' => [
 				'type'  => 'number',
-				'title' => __( 'Mobile Screen', 'float-menu' ),
-				'val'   => '480',
+				'title'   => __( 'Mobile Breakpoint', 'float-menu' ),
+				'tooltip' => __( 'On screens up to this width, the sizes for mobile below are used.', 'float-menu' ),
+				'val'     => '480',
 				'addon' => __( 'px', 'float-menu' ),
 			],
 		],
@@ -225,7 +272,7 @@ $args = [
 
 			'textSizeMobile' => [
 				'type'  => 'number',
-				'title' => __( 'Text under Icon', 'float-menu' ),
+				'title' => __( 'Text under Icon for mobile', 'float-menu' ),
 				'val'   => '12',
 				'addon' => __( 'px', 'float-menu' ),
 			],

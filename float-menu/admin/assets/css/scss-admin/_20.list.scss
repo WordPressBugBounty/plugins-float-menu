@@ -1,0 +1,115 @@
+// List of menus: items preview, where the menu is shown, clicks, shortcode
+// and the clicks in the heading of an item
+
+.wpie-wrap .wp-list-table {
+  .column-preview {
+    width: 190px;
+  }
+
+  .column-clicks {
+    width: 80px;
+  }
+
+  .column-mode,
+  .column-status {
+    width: 90px;
+  }
+}
+
+.wpie-shortcode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+
+  code {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: #f0f0f1;
+    font-size: 12px;
+  }
+
+  .button-link {
+    font-size: 12px;
+  }
+}
+
+// Top-level items of the menu in their colors
+.wpie-mini-menu {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.wpie-mini-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+
+  img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+}
+
+.wpie-mini-more {
+  margin-inline-start: 4px;
+  font-size: 12px;
+  color: #646970;
+}
+
+// Where the menu is shown
+.wpie-display {
+  display: block;
+}
+
+.wpie-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.wpie-badge {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background-color: #f0f0f1;
+  font-size: 11px;
+  color: #50575e;
+}
+
+.wpie-muted {
+  color: #646970;
+}
+
+// Clicks
+.wpie-clicks {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+
+  &.is-off {
+    font-weight: 400;
+    color: #a7aaad;
+  }
+}
+
+.wpie-item_heading_clicks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background-color: rgba(var(--wpie-rgb-blurple), 0.08);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgb(var(--wpie-rgb-blurple));
+}

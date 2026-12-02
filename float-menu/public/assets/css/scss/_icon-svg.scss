@@ -1,0 +1,14 @@
+// Font Awesome icons as inline SVG (classes/Publish/Icons.php)
+.floating-menu .fm-icon .fm-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+
+  svg {
+    display: block;
+    width: auto;
+    height: 1em;
+    overflow: visible;
+  }
+}

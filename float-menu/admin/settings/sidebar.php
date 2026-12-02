@@ -24,27 +24,46 @@ if ( ! empty( $options['id'] ) ) {
         <h2 class="wpie-title"><?php esc_html_e( 'Publish', 'float-menu' ); ?></h2>
         <div class="wpie-fields__box">
 
-            <div class="wpie-field">
-                <div class="wpie-field__title"><?php esc_html_e( 'Status', 'float-menu' ); ?></div>
-                <label class="wpie-field__label">
-                    <input type="checkbox" name="status" value="true" <?php checked( "true", $status ); ?>>
-                    <span class=""><?php esc_html_e( 'Deactivate', 'float-menu' ); ?></span>
-                </label>
-            </div>
-
-            <div class="wpie-field">
-                <div class="wpie-field__title"><?php esc_html_e( 'Test mode', 'float-menu' ); ?></div>
-                <label class="wpie-field__label">
-                    <input type="checkbox" name="mode" value="true" <?php checked( "true", $test ); ?>>
-                    <span class=""><?php esc_html_e( 'Activate', 'float-menu' ); ?></span>
-                </label>
+<?php
+			// One state instead of the 'Deactivate' and 'Test mode' checkboxes. Saved as status/mode, see Settings::save_item().
+			if ( $status === 'true' ) {
+				$state = 'off';
+			} elseif ( $test === 'true' ) {
+				$state = 'test';
+			} else {
+				$state = 'live';
+			}
+			$states = [
+				'live' => [ __( 'Live', 'float-menu' ), __( 'Visible to visitors.', 'float-menu' ) ],
+				'test' => [ __( 'Test', 'float-menu' ), __( 'Visible only to administrators.', 'float-menu' ) ],
+				'off'  => [ __( 'Off', 'float-menu' ), __( 'Hidden for everyone.', 'float-menu' ) ],
+			];
+			?>
+            <div class="wpie-field wpie-state-field">
+                <div class="wpie-field__title" id="wpie-state-title"><?php esc_html_e( 'Status', 'float-menu' ); ?></div>
+                <div class="wpie-state" role="radiogroup" aria-labelledby="wpie-state-title">
+					<?php foreach ( $states as $value => $state_info ) : ?>
+                        <label class="wpie-state__option is-<?php echo esc_attr( $value ); ?>">
+                            <input type="radio" name="menu_state" value="<?php echo esc_attr( $value ); ?>" <?php checked( $state, $value ); ?>>
+                            <span><?php echo esc_html( $state_info[0] ); ?></span>
+                        </label>
+					<?php endforeach; ?>
+                </div>
+                <p class="wpie-state__hint">
+					<?php foreach ( $states as $value => $state_info ) : ?>
+                        <span class="is-<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $state_info[1] ); ?></span>
+					<?php endforeach; ?>
+                </p>
             </div>
 
             <div class="wpie-field">
                 <label class="wpie-field__label has-icon">
-                    <span class="wpie-icon wpie_icon-tag"></span>
+                    <span class="wpie-icon wpie_icon-tag" aria-hidden="true"></span>
                     <input list="wpie-tags" type="text" name="tag" id="tag"
-                           value="<?php echo esc_attr( $tag ); ?>">
+                           value="<?php echo esc_attr( $tag ); ?>"
+                           placeholder="<?php esc_attr_e( 'Tag', 'float-menu' ); ?>"
+                           aria-label="<?php esc_attr_e( 'Tag (used to filter the list of menus)', 'float-menu' ); ?>"
+                           title="<?php esc_attr_e( 'Used to filter the list of menus', 'float-menu' ); ?>">
                     <datalist id="wpie-tags">
 						<?php DBManager::display_tags(); ?>
                     </datalist>
@@ -55,13 +74,15 @@ if ( ! empty( $options['id'] ) ) {
                 <label class="wpie-field__label has-icon">
 					<?php if ( ! empty( $link ) ): ?>
                         <a href="<?php echo esc_url( $link ); ?>" target="_blank">
-                            <span class="has-tooltip on-right is-pointer" data-tooltip="Open Link"><span
+                            <span class="has-tooltip on-right is-pointer" data-tooltip="<?php esc_attr_e( 'Open the page', 'float-menu' ); ?>"><span
                                         class="wpie-icon wpie_icon-link"></span></span>
                         </a>
 					<?php else: ?>
-                        <span class="wpie-icon wpie_icon-link"></span>
+                        <span class="wpie-icon wpie_icon-link" aria-hidden="true"></span>
 					<?php endif; ?>
-                    <input type="url" name="param[link]" id="link" value="<?php echo esc_url( $link ); ?>">
+                    <input type="url" name="param[link]" id="link" value="<?php echo esc_url( $link ); ?>"
+                           placeholder="<?php esc_attr_e( 'Page with this menu (URL)', 'float-menu' ); ?>"
+                           aria-label="<?php esc_attr_e( 'Page with this menu, opened from the link icon', 'float-menu' ); ?>">
                 </label>
             </div>
 
@@ -109,9 +130,8 @@ if ( ! empty( $options['id'] ) ) {
         </div>
 
         <div class="wpie-buttons">
-            <a href="<?php echo esc_url( WOWP_Plugin::info( 'demo' ) ); ?>" target="_blank" class="wpie-button is-demo">Demo</a>
-            <a href="<?php echo esc_url( WOWP_Plugin::info( 'pro' ) ); ?>" target="_blank" class="wpie-button is-pro">GET
-                PRO</a>
+            <a href="<?php echo esc_url( WOWP_Plugin::info( 'demo' ) ); ?>" target="_blank" class="wpie-button is-demo"><?php esc_html_e( 'Demo', 'float-menu' ); ?></a>
+            <a href="<?php echo esc_url( WOWP_Plugin::info( 'pro' ) ); ?>" target="_blank" class="wpie-button is-pro"><?php esc_html_e( 'Get Pro', 'float-menu' ); ?></a>
         </div>
     </div>
 

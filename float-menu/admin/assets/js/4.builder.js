@@ -12,6 +12,11 @@
                 typeText = typeText + ': '+text;
             }
 
+            if(linkType === 'ai') {
+                const text = $(this).find('[data-field="menu_1-ai_service"] option:selected').text();
+                typeText = typeText + ': '+text;
+            }
+
             if(linkType === 'translate') {
                 const text = $(this).find('[data-field="menu_1-gtranslate"] option:selected').text();
                 typeText = typeText + ': '+text;
@@ -37,10 +42,15 @@
             const label = $(this).find('.wpie-item_heading_label');
             const type = $(this).find('.wpie-item_heading_type');
 
-            const color = $(this).find('[data-field="menu_1-color"]').val();
-            const hcolor = $(this).find('[data-field="menu_1-hcolor"]').val();
-            const bcolor = $(this).find('[data-field="menu_1-bcolor"]').val();
-            const hbcolor = $(this).find('[data-field="menu_1-hbcolor"]').val();
+            // Items with the menu colors show the colors from Settings > Appearance.
+            const menuColors = $(this).find('[data-field="menu_1-item_colors"]').val() === 'menu';
+            const pick = (name) => menuColors
+                ? $(`[data-field="menu_${name}"]`).val()
+                : $(this).find(`[data-field="menu_1-${name}"]`).val();
+            const color = pick('color');
+            const hcolor = pick('hcolor');
+            const bcolor = pick('bcolor');
+            const hbcolor = pick('hbcolor');
             const font = $(this).find('[data-field="menu_1-item_tooltip_font"]').val();
             const style = $(this).find('[data-field="menu_1-item_tooltip_style"]').val();
             const weight = $(this).find('[data-field="menu_1-item_tooltip_weight"]').val();

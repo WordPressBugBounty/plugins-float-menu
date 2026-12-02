@@ -107,10 +107,11 @@ class ListTable extends WP_List_Table {
 
 	public function get_columns(): array {
 		return [
-			'cb'     => '<input type="checkbox" />',
-			'title'  => __( 'Title', 'float-menu' ),
-			'code'   => __( 'Shortcode', 'float-menu' ),
-			'tag'    => __( 'Tag', 'float-menu' ),
+			'cb'      => '<input type="checkbox" />',
+			'title'   => __( 'Title', 'float-menu' ),
+			'preview' => __( 'Items', 'float-menu' ),
+			'display' => __( 'Shown on', 'float-menu' ),
+			'tag'     => __( 'Tag', 'float-menu' ),
 			'mode'   => __( 'Test mode',
 					'float-menu' ) . '<sup class="has-tooltip" data-tooltip="' . __( 'The item will only be displayed for administrators.',
 					'float-menu' ) . '">ℹ</sup>',
@@ -150,21 +151,23 @@ class ListTable extends WP_List_Table {
 			'action' => 'update'
 		], admin_url( 'admin.php' ) );
 		foreach ( $result as $key => $value ) {
-			$title       = ! empty( $value->title ) ? $value->title : __( 'UnTitle', 'float-menu' );
-			$tooltip_off = esc_attr__( 'Click for Deactivate.', 'float-menu' );
-			$tooltip_on  = esc_attr__( 'Click for Activate.', 'float-menu' );
+			$param = ! empty( $value->param ) ? maybe_unserialize( $value->param ) : [];
+			$param = is_array( $param ) ? $param : [];
+			$title       = ! empty( $value->title ) ? $value->title : __( '(no title)', 'float-menu' );
+			$tooltip_off = esc_attr__( 'Active. Click to turn off.', 'float-menu' );
+			$tooltip_on  = esc_attr__( 'Off. Click to activate.', 'float-menu' );
 			$status_off  = '<a href="' . esc_url( Link::activate_url( $value->id ) ) . '" class="wpie-toogle is-off" data-tooltip="' . esc_attr( $tooltip_on ) . '"><span>' . esc_attr__( 'OFF',
 					'float-menu' ) . '</span></a>';
 			$status_on   = '<a href="' . esc_url( Link::deactivate_url( $value->id ) ) . '" class="wpie-toogle is-on" data-tooltip="' . esc_attr( $tooltip_off ) . '"><span>' . esc_attr__( 'ON',
 					'float-menu' ) . '</span></a>';
 			$status      = ! empty( $value->status ) ? $status_off : $status_on;
 
-			$mode_tooltip_off = esc_attr__( 'Click for OFF.', 'float-menu' );
-			$mode_tooltip_on  = esc_attr__( 'Click for ON.', 'float-menu' );
+			$mode_tooltip_off = esc_attr__( 'Visible only to administrators. Click to show to everyone.', 'float-menu' );
+			$mode_tooltip_on  = esc_attr__( 'Click to show only to administrators.', 'float-menu' );
 
 			$mode_off = '<a href="' . esc_url( Link::activate_mode( $value->id ) ) . '" class="wpie-toogle is-off" data-tooltip="' . esc_attr( $mode_tooltip_on ) . '"><span>' . esc_attr__( 'OFF',
 					'float-menu' ) . '</span></a>';
-			$mode_on  = '<a href="' . esc_url( Link::deactivate_mode( $value->id ) ) . '" class="wpie-toogle is-on" data-tooltip="' . esc_attr( $mode_tooltip_off ) . '"><span>' . esc_attr__( 'ON',
+			$mode_on  = '<a href="' . esc_url( Link::deactivate_mode( $value->id ) ) . '" class="wpie-toogle is-on is-test" data-tooltip="' . esc_attr( $mode_tooltip_off ) . '"><span>' . esc_attr__( 'ON',
 					'float-menu' ) . '</span></a>';
 
 			$mode = empty( $value->mode ) ? $mode_off : $mode_on;
@@ -179,22 +182,96 @@ class ListTable extends WP_List_Table {
 			}
 
 			$link   = add_query_arg( [ 'id' => $value->id ], $main_link );
+			$code   = '[' . $shortcode . ' id="' . absint( $value->id ) . '"]';
 			$data[] = array(
-				'ID'     => $value->id,
-				'title'  => '<a href="' . esc_url( $link ) . '">' . esc_attr( $title ) . '</a>',
-				'code'   => '<div class="wpie-field">
-                    <label class="wpie-field__label has-icon">
-                        <span class="has-tooltip is-pointer on-right can-copy" data-tooltip="Copy"><span class="dashicons dashicons-shortcode is-pointer" ></span></span>
-                        <input type="text" value="[' . esc_attr( $shortcode ) . ' id=\'' . absint( $value->id ) . '\']" readonly>
-                    </label>
-                </div>',
-				'tag'    => $tag,
-				'mode'   => $mode,
-				'status' => $status,
+				'ID'      => $value->id,
+				'title'   => '<a href="' . esc_url( $link ) . '" class="row-title">' . esc_html( $title ) . '</a>'
+				             . '<div class="wpie-shortcode"><code>' . esc_html( $code ) . '</code>'
+				             . '<button type="button" class="button-link" data-wpie-copy="' . esc_attr( $code ) . '" data-copied="' . esc_attr__( 'Copied', 'float-menu' ) . '">' . esc_html__( 'Copy', 'float-menu' ) . '</button></div>',
+				'preview' => $this->mini_preview( $param ),
+				'display' => $this->display_summary( $param ),
+				'tag'     => $tag,
+				'mode'    => $mode,
+				'status'  => $status,
 			);
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Top-level items of the menu in their colors, as in the editor.
+	 */
+	private function mini_preview( array $param ): string {
+		$menu  = $param['menu_1'] ?? [];
+		$count = ! empty( $menu['item_type'] ) && is_array( $menu['item_type'] ) ? count( $menu['item_type'] ) : 0;
+		$max   = 6;
+		$shown = 0;
+		$more  = 0;
+		$out   = '';
+
+		for ( $i = 0; $i < $count; $i ++ ) {
+			if ( ! empty( $menu['item_sub'][ $i ] ) ) {
+				continue;
+			}
+			if ( $shown >= $max ) {
+				$more ++;
+				continue;
+			}
+			$shown ++;
+
+			$own   = ( $menu['item_colors'][ $i ] ?? 'custom' ) !== 'menu';
+			$color = $own ? ( $menu['color'][ $i ] ?? '#ffffff' ) : ( $param['menu_color'] ?? '#ffffff' );
+			$bg    = $own ? ( $menu['bcolor'][ $i ] ?? '#184c72' ) : ( $param['menu_bcolor'] ?? '#184c72' );
+			$label = $menu['item_tooltip'][ $i ] ?? '';
+
+			if ( ( $menu['icon_type'][ $i ] ?? 'icon' ) === 'text' ) {
+				$icon = esc_html( mb_substr( wp_strip_all_tags( $menu['item_custom_text'][ $i ] ?? '' ), 0, 2 ) );
+			} else {
+				$icon = '<span class="' . esc_attr( $menu['item_icon'][ $i ] ?? '' ) . '"></span>';
+			}
+
+			$out .= '<span class="wpie-mini-item" style="' . esc_attr( 'color:' . $color . ';background:' . $bg ) . '" title="' . esc_attr( $label ) . '" aria-hidden="true">' . $icon . '</span>';
+		}
+
+		if ( $more > 0 ) {
+			$out .= '<span class="wpie-mini-more">+' . absint( $more ) . '</span>';
+		}
+
+		if ( $out === '' ) {
+			return '<span class="wpie-muted">' . esc_html__( 'No items', 'float-menu' ) . '</span>';
+		}
+
+		/* translators: %d: number of items */
+		$summary = sprintf( _n( '%d item', '%d items', $count, 'float-menu' ), $count );
+
+		return '<span class="wpie-mini-menu"><span class="screen-reader-text">' . esc_html( $summary ) . '</span>' . $out . '</span>';
+	}
+
+	/**
+	 * Where the menu is shown: the display rule and the screen size rules as badges.
+	 */
+	private function display_summary( array $param ): string {
+		$rules  = ! empty( $param['show'] ) && is_array( $param['show'] ) ? array_values( $param['show'] ) : [ 'everywhere' ];
+		$labels = [
+			'everywhere' => __( 'Everywhere', 'float-menu' ),
+			'shortcode'  => __( 'Shortcode', 'float-menu' ),
+		];
+		$first  = $rules[0];
+		$label  = $labels[ $first ] ?? ucfirst( str_replace( '_', ' ', $first ) );
+
+		$out = '<span class="wpie-display">' . esc_html( $label );
+		if ( count( $rules ) > 1 ) {
+			/* translators: %d: number of other display rules */
+			$out .= ' <span class="wpie-muted">' . esc_html( sprintf( __( '+%d more', 'float-menu' ), count( $rules ) - 1 ) ) . '</span>';
+		}
+		$out .= '</span>';
+
+		if ( ! empty( $param['mobile_on'] ) || ! empty( $param['desktop_on'] ) ) {
+			$out .= '<span class="wpie-badges"><span class="wpie-badge">' . esc_html__( 'Screen size', 'float-menu' ) . '</span></span>';
+		}
+
+		return $out;
 	}
 
 	public function column_cb( $item ) {
@@ -251,7 +328,7 @@ class ListTable extends WP_List_Table {
 				$result = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE tag=%s ORDER BY id DESC",
 					$tag_search ) );
 			}
-		} elseif ( trim( $search ) === 'UnTitle' ) {
+		} elseif ( in_array( trim( $search ), [ 'UnTitle', '(no title)', __( '(no title)', 'float-menu' ) ], true ) ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$result = $wpdb->get_results( "SELECT * FROM {$table} WHERE title='' ORDER BY id DESC" );
 			if ( ! empty( $tag_search ) ) {

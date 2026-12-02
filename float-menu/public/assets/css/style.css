@@ -1,6 +1,6 @@
 /*!
   ========= INFORMATION ============================
-  - document:  Float Menu Pro
+  - document:  Float Menu
   - brand:     Wow-Company
   - brand-url: https://wow-company.com/
   - store-url: https://wow-estore.com/
@@ -168,7 +168,7 @@
 .floating-menu.-right form.fm-link .fm-label.fm-empty-icon,
 .floating-menu.-right a.fm-link .fm-label.fm-empty-icon {
   right: unset !important;
-  left: calc(var(--fm-link-width) + 12px );
+  left: calc(var(--fm-link-width) + 12px);
   z-index: 2;
   color: var(--fm-color);
   background-color: var(--fm-background);
@@ -971,6 +971,7 @@ body:has(.floating-menu .fm-window[open]) {
   border: none;
   padding: 1px;
   border-radius: var(--fm-text-radius);
+  margin: auto;
 }
 .floating-menu .fm-window.-left {
   margin-left: 0;
@@ -1028,4 +1029,30 @@ body:has(.floating-menu .fm-window[open]) {
 }
 .floating-menu .fm-body p + p {
   margin-top: 12px;
+}
+
+.floating-menu .fm-icon .fm-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.floating-menu .fm-icon .fm-svg svg {
+  display: block;
+  width: auto;
+  height: 1em;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu,
+  .floating-menu *,
+  .floating-menu *::before,
+  .floating-menu *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
 }

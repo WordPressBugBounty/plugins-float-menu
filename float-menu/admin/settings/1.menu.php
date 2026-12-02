@@ -13,6 +13,11 @@ $field = new CreateFields( $options, $data['opt'] );
 
 $count = ( ! empty( $options['menu_1']['item_type'] ) ) ? count( $options['menu_1']['item_type'] ) : '0';
 ?>
+    <div class="wpie-items__toolbar"<?php echo absint( $count ) === 0 ? ' hidden' : ''; ?>>
+        <button type="button" class="button-link" data-wpie-items="expand"><?php esc_html_e( 'Expand all', 'float-menu' ); ?></button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="button-link" data-wpie-items="collapse"><?php esc_html_e( 'Collapse all', 'float-menu' ); ?></button>
+    </div>
     <div class="wpie-items__list" id="wpie-items-list">
 		<?php if ( $count > 0 ) :
 			for ( $i = 0; $i < $count; $i ++ ):
@@ -35,10 +40,10 @@ $count = ( ! empty( $options['menu_1']['item_type'] ) ) ? count( $options['menu_
                         <span class="wpie-item_heading_icon"></span>
                         <span class="wpie-item_heading_label"></span>
                         <span class="wpie-item_heading_type"></span>
-                        <span class="wpie-icon wpie_icon-copy"></span>
-                        <span class="wpie-icon wpie_icon-chevron-expand-y"></span>
-                        <span class="wpie-icon wpie_icon-trash"></span>
-                        <span class="wpie-item_heading_toogle">
+                        <button type="button" class="wpie-icon wpie_icon-copy" title="<?php esc_attr_e( 'Duplicate item', 'float-menu' ); ?>" aria-label="<?php esc_attr_e( 'Duplicate item', 'float-menu' ); ?>"></button>
+                        <span class="wpie-icon wpie_icon-chevron-expand-y" title="<?php esc_attr_e( 'Drag to reorder', 'float-menu' ); ?>" aria-hidden="true"></span>
+                        <button type="button" class="wpie-icon wpie_icon-trash" title="<?php esc_attr_e( 'Remove item', 'float-menu' ); ?>" aria-label="<?php esc_attr_e( 'Remove item', 'float-menu' ); ?>"></button>
+                        <span class="wpie-item_heading_toogle" aria-hidden="true">
                             <span class="wpie-icon wpie_icon-chevron-down"></span>
                             <span class="wpie-icon wpie_icon-chevron-up "></span>
                         </span>
@@ -85,10 +90,17 @@ $count = ( ! empty( $options['menu_1']['item_type'] ) ) ? count( $options['menu_
                 </details>
 			<?php endfor; endif; ?>
 
+        <div class="wpie-empty-state">
+            <span class="dashicons dashicons-layout" aria-hidden="true"></span>
+            <p class="wpie-empty-state__title"><?php esc_html_e( 'Start from a template', 'float-menu' ); ?></p>
+            <p><?php esc_html_e( 'Pick a ready-made menu and adjust it, or add your first item.', 'float-menu' ); ?></p>
+            <button type="button" class="button button-primary" data-wpie-templates><?php esc_html_e( 'Browse templates', 'float-menu' ); ?></button>
+        </div>
+
         <hr class="wpie-buttons__hr">
         <div class="wpie-fields">
             <button class="button button-primary wpie-add-button"
-                    type="button"><?php esc_html_e( 'Add Button', 'float-menu' ); ?></button>
+                    type="button"><?php esc_html_e( 'Add Item', 'float-menu' ); ?></button>
         </div>
 
     </div>
@@ -103,10 +115,10 @@ $count = ( ! empty( $options['menu_1']['item_type'] ) ) ? count( $options['menu_
                 <span class="wpie-item_heading_icon"></span>
                 <span class="wpie-item_heading_label"></span>
                 <span class="wpie-item_heading_type"></span>
-                <span class="wpie-icon wpie_icon-copy"></span>
-                <span class="wpie-icon wpie_icon-chevron-expand-y"></span>
-                <span class="wpie-icon wpie_icon-trash"></span>
-                <span class="wpie-item_heading_toogle">
+                <button type="button" class="wpie-icon wpie_icon-copy" title="<?php esc_attr_e( 'Duplicate item', 'float-menu' ); ?>" aria-label="<?php esc_attr_e( 'Duplicate item', 'float-menu' ); ?>"></button>
+                <span class="wpie-icon wpie_icon-chevron-expand-y" title="<?php esc_attr_e( 'Drag to reorder', 'float-menu' ); ?>" aria-hidden="true"></span>
+                <button type="button" class="wpie-icon wpie_icon-trash" title="<?php esc_attr_e( 'Remove item', 'float-menu' ); ?>" aria-label="<?php esc_attr_e( 'Remove item', 'float-menu' ); ?>"></button>
+                <span class="wpie-item_heading_toogle" aria-hidden="true">
                     <span class="wpie-icon wpie_icon-chevron-down"></span>
                     <span class="wpie-icon wpie_icon-chevron-up "></span>
             </span>

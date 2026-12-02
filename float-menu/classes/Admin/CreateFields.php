@@ -112,6 +112,7 @@ class CreateFields {
 				'data-field'  => [],
 				'name'        => [],
 				'class'       => [],
+				'rows'        => [],
 			],
 			'select'   => [
 				'name'       => [],

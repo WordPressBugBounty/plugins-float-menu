@@ -1,0 +1,118 @@
+// Targeting & Rules: field titles, summary of the conditions, section counters, buttons
+// (admin/assets/js/6.rules.js)
+
+// A title on the border of a field stays on one line and never covers the field.
+.wpie-field .wpie-field__title {
+  white-space: nowrap;
+}
+
+.wpie-section__desc {
+  max-width: 75ch;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #50575e;
+}
+
+// 'The menu is shown: …'
+.wpie-rules-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background-color: #ffffff;
+
+  &__title {
+    font-weight: 600;
+    color: #1d2327;
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  ~ details .wpie-item_heading_type {
+    max-width: 45%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #50575e;
+  }
+}
+
+.wpie-rules-chip {
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--wpie-rgb-blurple), 0.25);
+  border-radius: 14px;
+  background-color: rgba(var(--wpie-rgb-blurple), 0.06);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgb(var(--wpie-rgb-blurple));
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(var(--wpie-rgb-blurple), 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wpie-color-blue);
+    outline-offset: 1px;
+  }
+}
+
+// Number of the active conditions in the heading of a section
+.wpie-rules-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background-color: rgb(var(--wpie-rgb-blurple));
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+// Add Rule / Add Schedule
+.wpie-fields {
+  .wpie-add-rule,
+  .wpie-add-schedule {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 4px;
+
+    .dashicons {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  }
+}
+
+// Remove a rule / a schedule
+.wpie-rules,
+.wpie-schedule {
+  button.wpie-remove {
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--wpie-color-blue);
+    }
+  }
+}

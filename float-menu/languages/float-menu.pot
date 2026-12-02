@@ -1,36 +1,42 @@
-#, fuzzy
+# Copyright (C) 2026 Wow-Company
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Float Menu Lite\n"
-"POT-Creation-Date: 2025-11-01 13:26+0200\n"
-"PO-Revision-Date: 2025-06-13 13:53+0300\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: Float Menu Lite 8.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/float-menu\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.4.4\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: float-menu.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"POT-Creation-Date: 2026-11-12T08:13:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: float-menu\n"
 
-#: admin/class-wowp-admin.php:38
-msgid "Check for Updates"
+#. Plugin Name of the plugin
+#: float-menu.php
+msgid "Float Menu Lite"
 msgstr ""
 
-#: admin/class-wowp-admin.php:39
-msgid "Rate Us"
+#. Plugin URI of the plugin
+#: float-menu.php
+msgid "https://wow-estore.com/item/float-menu-pro/"
 msgstr ""
 
-#: admin/class-wowp-admin.php:40
-msgid "Pro Plugin"
+#. Description of the plugin
+#: float-menu.php
+msgid "Easily create floating menus of varying complexity"
+msgstr ""
+
+#. Author of the plugin
+#: float-menu.php
+msgid "Wow-Company"
+msgstr ""
+
+#. Author URI of the plugin
+#: float-menu.php
+msgid "https://wow-estore.com"
 msgstr ""
 
 #: admin/class-wowp-admin.php:41
@@ -38,10 +44,26 @@ msgid "Documentation"
 msgstr ""
 
 #: admin/class-wowp-admin.php:42
-msgid "Pro Demo"
+msgid "Changelog"
 msgstr ""
 
-#: admin/pages/1.list.php:57 admin/pages/6.pro.php:84
+#: admin/class-wowp-admin.php:43
+#: admin/pages/6.pro.php:55
+msgid "Support"
+msgstr ""
+
+#: admin/class-wowp-admin.php:44
+msgid "Rate us"
+msgstr ""
+
+#: admin/class-wowp-admin.php:57
+#: classes/Admin/Demo.php:265
+#: includes/page-welcome.php:258
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/pages/1.list.php:19
+#: classes/Publish/Maker.php:505
 msgid "Search"
 msgstr ""
 
@@ -53,6 +75,10 @@ msgstr ""
 msgid "Add title"
 msgstr ""
 
+#: admin/pages/2.settings.php:43
+msgid "Changes saved"
+msgstr ""
+
 #: admin/pages/3.tools.php:18
 msgid "Export Settings"
 msgstr ""
@@ -60,9 +86,7 @@ msgstr ""
 #. translators: %s: plugin name
 #: admin/pages/3.tools.php:22
 #, php-format
-msgid ""
-"Export the  settings for %s as a .json file. This allows you to easily "
-"import the configuration into another site."
+msgid "Export the  settings for %s as a .json file. This allows you to easily import the configuration into another site."
 msgstr ""
 
 #: admin/pages/3.tools.php:30
@@ -72,15 +96,11 @@ msgstr ""
 #. translators: %s: plugin name
 #: admin/pages/3.tools.php:34
 #, php-format
-msgid ""
-"Import the %s settings from a .json file. This file can be obtained by "
-"exporting the settings on another site using the form above."
+msgid "Import the %s settings from a .json file. This file can be obtained by exporting the settings on another site using the form above."
 msgstr ""
 
 #: admin/pages/4.support.php:17
-msgid ""
-"To get your support related question answered in the fastest timing, please "
-"send a message via the form below or write to us via"
+msgid "To get your support related question answered in the fastest timing, please send a message via the form below or write to us via"
 msgstr ""
 
 #: admin/pages/4.support.php:18
@@ -88,375 +108,303 @@ msgid "support page"
 msgstr ""
 
 #: admin/pages/4.support.php:23
-msgid ""
-"Also, you can send us your ideas and suggestions for improving the plugin."
+msgid "Also, you can send us your ideas and suggestions for improving the plugin."
 msgstr ""
 
-#: admin/pages/6.pro.php:12
-msgid "Submenus"
-msgstr ""
-
-#: admin/pages/6.pro.php:13
-msgid ""
-"By grouping related items under submenu, you can improve user experience by "
-"making navigation more intuitive and organized. Users can easily find the "
-"specific information they need without feeling overwhelmed by a long list of "
-"top-level menu items. "
+#: admin/pages/6.pro.php:16
+msgid "Editor"
 msgstr ""
 
 #: admin/pages/6.pro.php:17
-msgid "Beautiful Animations"
+msgid "Live preview (desktop and mobile)"
 msgstr ""
 
 #: admin/pages/6.pro.php:18
-msgid "Choose from 7 elegant animations to showcase your menu items. "
+msgid "Templates with live previews"
 msgstr ""
 
-#: admin/pages/6.pro.php:24
-msgid "Label Effects"
+#: admin/pages/6.pro.php:19
+msgid "Status: Live, Test (administrators only), Off"
 msgstr ""
 
-#: admin/pages/6.pro.php:25
-msgid ""
-"Unlock five extra ways to reveal the label next to a button — Slide-out, "
-"Slide-out-fade, Slide-in, Slide-out-out and Slide-in-in — on top of the "
-"standard None and Fade."
-msgstr ""
-
-#: admin/pages/6.pro.php:28
-msgid "Hold Open & Hover Control"
-msgstr ""
-
-#: admin/pages/6.pro.php:29
-msgid ""
-"Keep a label permanently open to highlight your most important button, and "
-"hide it automatically when the visitor hovers over another menu item."
-msgstr ""
-
-#: admin/pages/6.pro.php:113
-msgid "Media & Navigation Control"
-msgstr ""
-
-#: admin/pages/6.pro.php:114
-msgid ""
-"Take control of your media players directly from the menu with Play, Pause, "
-"Mute, Loop, Reset and Volume commands. Plus, integrated browser navigation "
-"like Go Back, Go Forward and Back to the referring page for a smoother "
-"browsing experience."
+#: admin/pages/6.pro.php:21
+msgid "Menu Items"
 msgstr ""
 
 #: admin/pages/6.pro.php:22
-msgid "Deeper Analytics"
+msgid "Links, login, logout, registration, password recovery"
 msgstr ""
 
 #: admin/pages/6.pro.php:23
-msgid ""
-" Empower with a deeper understanding of how users interact with your menu! "
-"This powerful feature allows you to track user clicks on specific menu items "
-"within Google Analytics. "
+msgid "Submenus"
 msgstr ""
 
-#: admin/pages/6.pro.php:26 classes/Admin/Demo.php:56
-msgid "Icon with Text"
+#: admin/pages/6.pro.php:24
+msgid "Ask AI: summarize the page in ChatGPT, Claude, Gemini, Perplexity and more"
+msgstr ""
+
+#: admin/pages/6.pro.php:25
+msgid "Share to 45 services, Bluesky and Threads included, and the share menu of the device"
+msgstr ""
+
+#: admin/pages/6.pro.php:26
+msgid "Translate the page"
 msgstr ""
 
 #: admin/pages/6.pro.php:27
-msgid ""
-"Combine an icon with a short text label inside a single button. This clear "
-"and intuitive visual cue improves menu clarity and enhances user experience."
+msgid "Popups"
 msgstr ""
 
-#: admin/pages/6.pro.php:31
-msgid "Custom Border Radius"
+#: admin/pages/6.pro.php:28
+msgid "Search, email, phone"
+msgstr ""
+
+#: admin/pages/6.pro.php:29
+msgid "Scroll, smooth scroll, print, download, copy URL, bookmark"
+msgstr ""
+
+#: admin/pages/6.pro.php:30
+msgid "Next / previous post, media and browser navigation"
 msgstr ""
 
 #: admin/pages/6.pro.php:32
-msgid ""
-"Independently customize the border radius for each menu item’s icon and "
-"label. This allows for unique shapes, better design flexibility, and "
-"seamless integration with your site’s style."
+msgid "Icons & Design"
+msgstr ""
+
+#: admin/pages/6.pro.php:33
+msgid "Font Awesome icons (inline SVG) and text"
+msgstr ""
+
+#: admin/pages/6.pro.php:34
+msgid "Image icons, emoji, icon classes"
+msgstr ""
+
+#: admin/pages/6.pro.php:35
+msgid "Icon animations, rotate, flip"
 msgstr ""
 
 #: admin/pages/6.pro.php:36
-msgid "Extra Text & Label Fonts"
+msgid "Positions, shapes, sizes, horizontal menu"
 msgstr ""
 
 #: admin/pages/6.pro.php:37
-msgid ""
-"Display extended text descriptions and customize font styles for labels to "
-"provide detailed menu information."
+msgid "Menu colors and colors of each item"
+msgstr ""
+
+#: admin/pages/6.pro.php:38
+msgid "Label effects"
+msgstr ""
+
+#: admin/pages/6.pro.php:38
+msgid "None, Fade"
+msgstr ""
+
+#: admin/pages/6.pro.php:38
+msgid "Plus 5 slide effects"
+msgstr ""
+
+#: admin/pages/6.pro.php:39
+msgid "Hold open, extra text, label fonts, custom border radius"
 msgstr ""
 
 #: admin/pages/6.pro.php:41
-msgid "Create Popup"
+msgid "Display Rules & Targeting"
 msgstr ""
 
 #: admin/pages/6.pro.php:42
-msgid "Configure popups that open upon clicking on menu items."
+msgid "Everywhere, shortcode, screen size"
 msgstr ""
 
-#: admin/pages/6.pro.php:49 classes/Admin/Demo.php:51
-msgid "Translate"
+#: admin/pages/6.pro.php:43
+msgid "Page types, posts, pages, categories, tags, custom post types and taxonomies"
+msgstr ""
+
+#: admin/pages/6.pro.php:44
+msgid "WooCommerce pages: shop, cart, checkout, my account"
+msgstr ""
+
+#: admin/pages/6.pro.php:45
+msgid "Traffic source: search engines, social networks, AI assistants, specific sites"
+msgstr ""
+
+#: admin/pages/6.pro.php:46
+msgid "New or returning visitors, page views, cookie, page URL"
+msgstr ""
+
+#: admin/pages/6.pro.php:47
+msgid "User roles, language, devices, browsers"
+msgstr ""
+
+#: admin/pages/6.pro.php:48
+msgid "Schedule, show on scroll, timer"
+msgstr ""
+
+#: admin/pages/6.pro.php:49
+msgid "Visibility of each item: device, users, days and hours"
 msgstr ""
 
 #: admin/pages/6.pro.php:50
-msgid ""
-"Empower your visitors to translate your website content in real-time. "
-"Integrate this link type to break down language barriers and cater to a "
-"global audience."
+msgid "Works with page caching"
+msgstr ""
+
+#: admin/pages/6.pro.php:50
+#: classes/Admin/ListTable.php:271
+msgid "Screen size"
+msgstr ""
+
+#: admin/pages/6.pro.php:50
+msgid "All visitor rules"
+msgstr ""
+
+#: admin/pages/6.pro.php:52
+msgid "Analytics & Support"
+msgstr ""
+
+#: admin/pages/6.pro.php:53
+msgid "Click statistics"
 msgstr ""
 
 #: admin/pages/6.pro.php:54
-msgid "Social Sharing"
+msgid "Google Analytics events"
 msgstr ""
 
 #: admin/pages/6.pro.php:55
-msgid ""
-"Boost your website's reach by incorporating a \"Share\" link. Choose from a "
-"staggering 29 different social media services, allowing users to "
-"effortlessly share your content across their preferred platforms."
+msgid "WordPress.org forum"
 msgstr ""
 
-#: admin/pages/6.pro.php:59
-msgid "Next/Previous Post"
+#: admin/pages/6.pro.php:55
+msgid "Priority support"
 msgstr ""
 
-#: admin/pages/6.pro.php:60
-msgid ""
-"Simplify post navigation for readers. These link types automatically direct "
-"users to the next or previous post within the current category, keeping them "
-"engaged and exploring related content. "
+#: admin/pages/6.pro.php:61
+msgid "Included"
 msgstr ""
 
 #: admin/pages/6.pro.php:64
-msgid "Forced Download"
+msgid "Not included"
 msgstr ""
 
-#: admin/pages/6.pro.php:65
-msgid ""
-"Offer downloadable resources like brochures, ebooks, or software directly "
-"through your floating menus. This eliminates the need for users to navigate "
-"to separate download pages. "
+#: admin/pages/6.pro.php:76
+msgid "Unlock PRO Features"
 msgstr ""
 
-#: admin/pages/6.pro.php:69
-msgid "Scroll To Top/Bottom"
-msgstr ""
-
-#: admin/pages/6.pro.php:70
-msgid ""
-"Provide users with convenient links to instantly scroll to the top or bottom "
-"of your webpage. This is particularly helpful for long pages or content-"
-"heavy sections."
-msgstr ""
-
-#: admin/pages/6.pro.php:74
-msgid "Smooth Scroll"
-msgstr ""
-
-#: admin/pages/6.pro.php:75
-msgid ""
-"Enhance user experience with smooth scrolling animations. This link type "
-"ensures a visually pleasing and seamless transition when users navigate to "
-"different sections of your webpage."
-msgstr ""
-
-#: admin/pages/6.pro.php:79
-msgid "Print"
+#: admin/pages/6.pro.php:77
+msgid "Upgrade to Float Menu Pro: AI buttons, click statistics, submenus, 18 more templates, sharing to 45 services and display rules for every case."
 msgstr ""
 
 #: admin/pages/6.pro.php:80
-msgid ""
-"With a single click on the Print link, users can initiate the built-in "
-"printing function of their web browser. No more cumbersome text selection or "
-"manual copying."
+#: admin/pages/6.pro.php:142
+msgid "Get Float Menu Pro"
 msgstr ""
 
-#: admin/pages/6.pro.php:85
-msgid ""
-"Integrate a search function directly into your floating menu. This empowers "
-"users to quickly find specific information on your website, improving "
-"overall user experience."
+#: admin/pages/6.pro.php:81
+#: admin/pages/6.pro.php:143
+msgid "Try Demo"
 msgstr ""
 
-#: admin/pages/6.pro.php:89
-msgid "Email"
+#: admin/pages/6.pro.php:87
+msgid "No Yearly Fees"
 msgstr ""
 
-#: admin/pages/6.pro.php:90
-msgid ""
-"Integrate an Email link into your floating menu, allowing users to "
-"effortlessly initiate email communication. This streamlines the process for "
-"users who may have questions, require additional information, or want to "
-"express feedback."
+#: admin/pages/6.pro.php:88
+msgid "One-time payment. Use it forever."
 msgstr ""
 
-#: admin/pages/6.pro.php:94
-msgid "One-Click Calling"
+#: admin/pages/6.pro.php:91
+msgid "14-Day Money-Back Guarantee"
+msgstr ""
+
+#: admin/pages/6.pro.php:92
+msgid "Try it risk-free. Get a full refund if you are not satisfied."
 msgstr ""
 
 #: admin/pages/6.pro.php:95
-msgid ""
-"Provide a Telephone link within your floating menu, enabling users to "
-"directly initiate a phone call to your business with a single click. This is "
-"particularly valuable for websites with a strong focus on customer service "
-"or those offering phone consultations."
+msgid "Lifetime Free Updates"
+msgstr ""
+
+#: admin/pages/6.pro.php:96
+msgid "Always stay up to date for no extra cost."
 msgstr ""
 
 #: admin/pages/6.pro.php:99
-msgid "User Links"
+msgid "Priority Support"
 msgstr ""
 
 #: admin/pages/6.pro.php:100
-msgid ""
-"This includes Login links for effortless account access, Logout links for "
-"secure sign-outs, Registration links for simplified account creation, and "
-"Password Recovery links for stress-free password retrieval, all readily "
-"available within the menu, empowering users to manage their accounts and "
-"interact with your website seamlessly. "
-msgstr ""
-
-#: admin/pages/6.pro.php:106
-msgid "Custom Icons"
+msgid "Fast, friendly, and expert help whenever you need it."
 msgstr ""
 
 #: admin/pages/6.pro.php:107
-msgid ""
-"Break free from the limitations of pre-defined icon libraries. Custom icons "
-"allow you to utilize any image or icon that complements your website's "
-"design."
-msgstr ""
-
-#: admin/pages/6.pro.php:111
-msgid "Icon Settings"
+msgid "Free vs Pro"
 msgstr ""
 
 #: admin/pages/6.pro.php:112
-msgid "Rotate and flip icons to enhance visual appeal."
+msgid "Feature"
 msgstr ""
 
-#: admin/pages/6.pro.php:134
-msgid "Icon Class"
+#: admin/pages/6.pro.php:113
+msgid "Free"
 msgstr ""
 
-#: admin/pages/6.pro.php:135
-msgid ""
-"Not limited to the bundled library — enter the CSS class of any icon font "
-"already loaded by your theme or another plugin and use it as a menu icon."
-msgstr ""
-
-#: admin/pages/6.pro.php:116
-msgid "Emoji and Letter"
-msgstr ""
-
-#: admin/pages/6.pro.php:117
-msgid ""
-" Sometimes, a simple emoji or letter can be the most effective way to "
-"represent a menu item. Float Menu Pro allows you to utilize emojis or "
-"individual letters as icons, offering a playful and informal touch to your "
-"menus."
-msgstr ""
-
-#: admin/pages/6.pro.php:122
-msgid "Hiding/Showing"
-msgstr ""
-
-#: admin/pages/6.pro.php:123
-msgid ""
-"Allows you to control the visibility of your floating menus based on the "
-"user's scroll position on the webpage."
+#: admin/pages/6.pro.php:114
+#: classes/Admin/Demo.php:246
+msgid "Pro"
 msgstr ""
 
 #: admin/pages/6.pro.php:127
-msgid "Activate by URL"
+msgid "New"
 msgstr ""
 
-#: admin/pages/6.pro.php:128
-msgid ""
-"Target specific pages based on URL parameters (e.g., show a floating menu "
-"only on a page with URL parameter)"
+#: admin/pages/6.pro.php:139
+msgid "New: added in Float Menu Pro 8.0."
 msgstr ""
 
-#: admin/pages/6.pro.php:132
-msgid "Activate by Referrer URL"
+#: admin/settings/1.menu.php:17
+msgid "Expand all"
 msgstr ""
 
-#: admin/pages/6.pro.php:133
-msgid ""
-"To display different floating menus for visitors arriving from specific "
-"websites."
+#: admin/settings/1.menu.php:19
+msgid "Collapse all"
 msgstr ""
 
-#: admin/pages/6.pro.php:137 admin/settings/options/rules.php:9
-msgid "Display Rules"
+#: admin/settings/1.menu.php:43
+#: admin/settings/1.menu.php:118
+msgid "Duplicate item"
 msgstr ""
 
-#: admin/pages/6.pro.php:138
-msgid ""
-"Control exactly where your popup appear using page types, post categories/"
-"tags, author pages, taxonomies and date archives."
+#: admin/settings/1.menu.php:44
+#: admin/settings/1.menu.php:119
+msgid "Drag to reorder"
 msgstr ""
 
-#: admin/pages/6.pro.php:142
-msgid "Devices Rules"
+#: admin/settings/1.menu.php:45
+#: admin/settings/1.menu.php:120
+msgid "Remove item"
 msgstr ""
 
-#: admin/pages/6.pro.php:143
-msgid ""
-"Ensure optimal menu visibility across all devices with options to hide/"
-"remove on specific screen sizes."
+#: admin/settings/1.menu.php:95
+#: classes/Admin/Demo.php:207
+msgid "Start from a template"
 msgstr ""
 
-#: admin/pages/6.pro.php:147
-msgid "User Role Permissions"
+#: admin/settings/1.menu.php:96
+msgid "Pick a ready-made menu and adjust it, or add your first item."
 msgstr ""
 
-#: admin/pages/6.pro.php:148
-msgid ""
-"Define which user roles (e.g., Administrator, Editor, Author) have the "
-"ability to see the menu items. This can be helpful for displaying internal "
-"menus relevant only to website administrators or managing menus for specific "
-"user groups."
+#: admin/settings/1.menu.php:97
+msgid "Browse templates"
 msgstr ""
 
-#: admin/pages/6.pro.php:152
-msgid "Multilingual Support"
+#: admin/settings/1.menu.php:103
+msgid "Add Item"
 msgstr ""
 
-#: admin/pages/6.pro.php:153
-msgid ""
-"For websites catering to a global audience, Float Menu Pro allows you to "
-"restrict menu visibility to specific languages. This ensures users only see "
-"menus relevant to their chosen language setting. "
+#: admin/settings/4.rules.php:16
+msgid "The menu is shown:"
 msgstr ""
 
-#: admin/pages/6.pro.php:157
-msgid "Scheduling"
-msgstr ""
-
-#: admin/pages/6.pro.php:158
-msgid ""
-"Schedule menu appearances based on specific days, times, and dates. This "
-"allows you to promote temporary events or campaigns without cluttering your "
-"website permanently. "
-msgstr ""
-
-#: admin/pages/6.pro.php:161
-msgid "Browser Compatibility"
-msgstr ""
-
-#: admin/pages/6.pro.php:162
-msgid ""
-"Ensure your menus display correctly across a wide range of browsers. If "
-"necessary, you can choose to hide menus for specific browsers to address "
-"compatibility issues with outdated software versions."
-msgstr ""
-
-#: admin/settings/1.menu.php:91
-msgid "Add Button"
-msgstr ""
-
-#: admin/settings/options/menu.php:14 admin/settings/options/menu.php:134
+#: admin/settings/options/menu.php:14
+#: admin/settings/options/menu.php:146
 msgid "Text"
 msgstr ""
 
@@ -465,7 +413,7 @@ msgid "Font Family"
 msgstr ""
 
 #: admin/settings/options/menu.php:22
-msgid "Use Your Themes"
+msgid "Theme Font"
 msgstr ""
 
 #: admin/settings/options/menu.php:23
@@ -496,7 +444,8 @@ msgstr ""
 msgid "Font Style"
 msgstr ""
 
-#: admin/settings/options/menu.php:36 admin/settings/options/menu.php:45
+#: admin/settings/options/menu.php:36
+#: admin/settings/options/menu.php:45
 msgid "Normal"
 msgstr ""
 
@@ -520,129 +469,173 @@ msgstr ""
 msgid "Bolder"
 msgstr ""
 
+#: admin/settings/options/menu.php:55
+msgid "Colors"
+msgstr ""
+
+#: admin/settings/options/menu.php:59
+msgid "Menu colors"
+msgstr ""
+
 #: admin/settings/options/menu.php:60
+msgid "Custom"
+msgstr ""
+
+#: admin/settings/options/menu.php:62
+msgid "Menu colors are set once for all items: Settings > Appearance."
+msgstr ""
+
+#: admin/settings/options/menu.php:72
 msgid "Color"
 msgstr ""
 
-#: admin/settings/options/menu.php:70
+#: admin/settings/options/menu.php:82
 msgid "Hover Color"
 msgstr ""
 
-#: admin/settings/options/menu.php:80
+#: admin/settings/options/menu.php:92
 msgid "Background"
 msgstr ""
 
-#: admin/settings/options/menu.php:90
+#: admin/settings/options/menu.php:102
 msgid "Hover Background"
 msgstr ""
 
-#: admin/settings/options/menu.php:99
+#: admin/settings/options/menu.php:111
 msgid "Type"
 msgstr ""
 
-#: admin/settings/options/menu.php:101 admin/settings/options/menu.php:107
+#: admin/settings/options/menu.php:113
+#: admin/settings/options/menu.php:119
 msgid "Links"
 msgstr ""
 
-#: admin/settings/options/menu.php:102 admin/settings/options/menu.php:113
+#: admin/settings/options/menu.php:114
+#: admin/settings/options/menu.php:125
 msgid "Link"
 msgstr ""
 
-#: admin/settings/options/menu.php:103
+#: admin/settings/options/menu.php:115
 msgid "Login"
 msgstr ""
 
-#: admin/settings/options/menu.php:104
+#: admin/settings/options/menu.php:116
 msgid "Logout"
 msgstr ""
 
-#: admin/settings/options/menu.php:105
+#: admin/settings/options/menu.php:117
 msgid "Lostpassword"
 msgstr ""
 
-#: admin/settings/options/menu.php:106
+#: admin/settings/options/menu.php:118
 msgid "Register"
 msgstr ""
 
-#: admin/settings/options/menu.php:119
+#: admin/settings/options/menu.php:131
 msgid "Open in new Window"
 msgstr ""
 
-#: admin/settings/options/menu.php:120 admin/settings/options/rules.php:33
+#: admin/settings/options/menu.php:132
+#: admin/settings/options/settings.php:153
 msgid "Enable"
 msgstr ""
 
-#: admin/settings/options/menu.php:130
+#: admin/settings/options/menu.php:142
 msgid "Icon Type"
 msgstr ""
 
-#: admin/settings/options/menu.php:133 admin/settings/options/menu.php:148
-#: admin/settings/options/settings.php:171
+#: admin/settings/options/menu.php:145
+#: admin/settings/options/menu.php:160
+#: admin/settings/options/settings.php:217
 msgid "Icon"
 msgstr ""
 
-#: admin/settings/options/menu.php:140 admin/settings/options/menu.php:142
+#: admin/settings/options/menu.php:152
+#: admin/settings/options/menu.php:154
 msgid "Enter text"
 msgstr ""
 
-#: admin/settings/options/menu.php:162
+#: admin/settings/options/menu.php:174
 msgid "ID for element"
 msgstr ""
 
-#: admin/settings/options/menu.php:167
+#: admin/settings/options/menu.php:179
 msgid "Class for element"
 msgstr ""
 
-#: admin/settings/options/menu.php:172
+#: admin/settings/options/menu.php:184
 msgid "Attribute: rel"
 msgstr ""
 
-#: admin/settings/options/menu.php:177
+#: admin/settings/options/menu.php:189
 msgid "Aria label"
 msgstr ""
 
-#: admin/settings/options/rules.php:14
+#: admin/settings/options/rules.php:9
+msgid "Display Rules"
+msgstr ""
+
+#: admin/settings/options/rules.php:11
+msgid "Everywhere: on all pages of the site. Shortcode: only where the shortcode is placed. Rules by page types, posts, categories, tags, WooCommerce pages, visitors and schedule are available in Float Menu Pro."
+msgstr ""
+
+#: admin/settings/options/rules.php:15
 msgid "Display"
 msgstr ""
 
-#: admin/settings/options/rules.php:17 admin/settings/options/rules.php:20
+#: admin/settings/options/rules.php:18
+#: admin/settings/options/rules.php:21
 msgid "General"
 msgstr ""
 
-#: admin/settings/options/rules.php:18 classes/Admin/ListTable.php:112
+#: admin/settings/options/rules.php:19
+#: classes/Admin/ListTable.php:258
 msgid "Shortcode"
 msgstr ""
 
-#: admin/settings/options/rules.php:19
+#: admin/settings/options/rules.php:20
+#: classes/Admin/ListTable.php:257
 msgid "Everywhere"
 msgstr ""
 
-#: admin/settings/options/rules.php:27
-msgid "Responsive Visibility"
+#: admin/settings/options/rules.php:28
+msgid "Devices & Screen Size"
 msgstr ""
 
-#: admin/settings/options/rules.php:32
-msgid "Mobile Rules"
+#: admin/settings/options/rules.php:30
+msgid "The screen width is checked in the browser, so it works with page caching."
 msgstr ""
 
-#: admin/settings/options/rules.php:41
-msgid "Hide on smaller screens"
+#: admin/settings/options/rules.php:35
+msgid "Hide below"
 msgstr ""
 
-#: admin/settings/options/rules.php:52
-msgid "Hide on larger screens"
+#: admin/settings/options/rules.php:38
+msgid "The menu is hidden on screens up to this width."
 msgstr ""
 
-#: admin/settings/options/rules.php:65
-msgid "Other"
+#: admin/settings/options/rules.php:47
+msgid "Hide above"
 msgstr ""
 
-#: admin/settings/options/rules.php:70
-msgid "Disable Font Awesome Icon"
+#: admin/settings/options/rules.php:50
+msgid "The menu is hidden on screens from this width."
 msgstr ""
 
-#: admin/settings/options/rules.php:72
-msgid "Disable"
+#: admin/settings/options/rules.php:59
+msgid "Assets"
+msgstr ""
+
+#: admin/settings/options/rules.php:64
+msgid "Font Awesome"
+msgstr ""
+
+#: admin/settings/options/rules.php:66
+msgid "Don't load"
+msgstr ""
+
+#: admin/settings/options/rules.php:67
+msgid "Icons are inline SVG; the Font Awesome stylesheet is loaded only when a menu still needs it. Switch this on if your theme already loads Font Awesome."
 msgstr ""
 
 #: admin/settings/options/settings.php:10
@@ -683,15 +676,15 @@ msgstr ""
 
 #: admin/settings/options/settings.php:38
 #: admin/settings/options/settings.php:45
-#: admin/settings/options/settings.php:161
-#: admin/settings/options/settings.php:173
-#: admin/settings/options/settings.php:180
-#: admin/settings/options/settings.php:187
-#: admin/settings/options/settings.php:196
-#: admin/settings/options/settings.php:204
-#: admin/settings/options/settings.php:216
-#: admin/settings/options/settings.php:223
-#: admin/settings/options/settings.php:230
+#: admin/settings/options/settings.php:207
+#: admin/settings/options/settings.php:219
+#: admin/settings/options/settings.php:226
+#: admin/settings/options/settings.php:233
+#: admin/settings/options/settings.php:243
+#: admin/settings/options/settings.php:251
+#: admin/settings/options/settings.php:263
+#: admin/settings/options/settings.php:270
+#: admin/settings/options/settings.php:277
 msgid "px"
 msgstr ""
 
@@ -791,68 +784,151 @@ msgstr ""
 msgid "ms"
 msgstr ""
 
-#: admin/settings/options/settings.php:155
+#: admin/settings/options/settings.php:152
+msgid "Tap to Show Label"
+msgstr ""
+
+#: admin/settings/options/settings.php:154
+msgid "On touch devices, the first tap shows the label and the second tap opens the link."
+msgstr ""
+
+#: admin/settings/options/settings.php:162
+msgid "Items Color"
+msgstr ""
+
+#: admin/settings/options/settings.php:164
+msgid "Colors of the items that use the menu colors (the Colors option on the Style tab of an item)."
+msgstr ""
+
+#: admin/settings/options/settings.php:172
+msgid "Items Hover Color"
+msgstr ""
+
+#: admin/settings/options/settings.php:181
+msgid "Items Background"
+msgstr ""
+
+#: admin/settings/options/settings.php:190
+msgid "Items Hover Background"
+msgstr ""
+
+#: admin/settings/options/settings.php:201
 msgid "Size"
 msgstr ""
 
-#: admin/settings/options/settings.php:163
+#: admin/settings/options/settings.php:209
 msgid "Box"
 msgstr ""
 
-#: admin/settings/options/settings.php:178
+#: admin/settings/options/settings.php:224
 msgid "Label"
 msgstr ""
 
-#: admin/settings/options/settings.php:185
-#: admin/settings/options/settings.php:228
+#: admin/settings/options/settings.php:231
 msgid "Text under Icon"
 msgstr ""
 
-#: admin/settings/options/settings.php:194
-msgid "Mobile Screen"
+#: admin/settings/options/settings.php:240
+msgid "Mobile Breakpoint"
 msgstr ""
 
-#: admin/settings/options/settings.php:206
+#: admin/settings/options/settings.php:241
+msgid "On screens up to this width, the sizes for mobile below are used."
+msgstr ""
+
+#: admin/settings/options/settings.php:253
 msgid "Box for mobile"
 msgstr ""
 
-#: admin/settings/options/settings.php:214
+#: admin/settings/options/settings.php:261
 msgid "Icon for mobile"
 msgstr ""
 
-#: admin/settings/options/settings.php:221
+#: admin/settings/options/settings.php:268
 msgid "Label for mobile"
+msgstr ""
+
+#: admin/settings/options/settings.php:275
+msgid "Text under Icon for mobile"
 msgstr ""
 
 #: admin/settings/sidebar.php:24
 msgid "Publish"
 msgstr ""
 
-#: admin/settings/sidebar.php:28 classes/Admin/ListTable.php:117
+#: admin/settings/sidebar.php:37
+msgid "Live"
+msgstr ""
+
+#: admin/settings/sidebar.php:37
+msgid "Visible to visitors."
+msgstr ""
+
+#: admin/settings/sidebar.php:38
+msgid "Test"
+msgstr ""
+
+#: admin/settings/sidebar.php:38
+msgid "Visible only to administrators."
+msgstr ""
+
+#: admin/settings/sidebar.php:39
+msgid "Off"
+msgstr ""
+
+#: admin/settings/sidebar.php:39
+msgid "Hidden for everyone."
+msgstr ""
+
+#: admin/settings/sidebar.php:43
+#: classes/Admin/ListTable.php:118
 msgid "Status"
 msgstr ""
 
-#: admin/settings/sidebar.php:31 classes/Admin/ListTable.php:295
-msgid "Deactivate"
+#: admin/settings/sidebar.php:64
+#: classes/Admin/ListTable.php:114
+msgid "Tag"
 msgstr ""
 
-#: admin/settings/sidebar.php:36 classes/Admin/ListTable.php:114
-msgid "Test mode"
+#: admin/settings/sidebar.php:65
+msgid "Tag (used to filter the list of menus)"
 msgstr ""
 
-#: admin/settings/sidebar.php:39 classes/Admin/ListTable.php:294
-msgid "Activate"
+#: admin/settings/sidebar.php:66
+msgid "Used to filter the list of menus"
 msgstr ""
 
-#: admin/settings/sidebar.php:86 classes/Admin/ListTable.php:73
+#: admin/settings/sidebar.php:77
+msgid "Open the page"
+msgstr ""
+
+#: admin/settings/sidebar.php:84
+msgid "Page with this menu (URL)"
+msgstr ""
+
+#: admin/settings/sidebar.php:85
+msgid "Page with this menu, opened from the link icon"
+msgstr ""
+
+#: admin/settings/sidebar.php:107
+#: classes/Admin/ListTable.php:73
+#: classes/Admin/ListTable.php:370
 msgid "Delete"
 msgstr ""
 
-#: admin/settings/sidebar.php:106
+#: admin/settings/sidebar.php:127
 msgid "PRO VERSION"
 msgstr ""
 
-#: admin/pages/2.settings.php:43 classes/Admin/AdminNotices.php:57
+#: admin/settings/sidebar.php:133
+msgid "Demo"
+msgstr ""
+
+#: admin/settings/sidebar.php:134
+msgid "Get Pro"
+msgstr ""
+
+#: classes/Admin/AdminNotices.php:57
 msgid "Item Saved"
 msgstr ""
 
@@ -860,112 +936,280 @@ msgstr ""
 msgid "Item Remove"
 msgstr ""
 
-#: classes/Admin/Dashboard.php:33
+#: classes/Admin/Dashboard.php:35
 msgid "Settings"
 msgstr ""
 
 #. translators: 1: Rating link (URL), 2: Plugin name
-#: classes/Admin/Dashboard.php:47
+#: classes/Admin/Dashboard.php:49
 #, php-format
-msgid ""
-"Thank you for using <b>%2$s</b>! Please <a href=\"%1$s\" "
-"target=\"_blank\">rate us</a>"
+msgid "Thank you for using <b>%2$s</b>! Please <a href=\"%1$s\" target=\"_blank\">rate us</a>"
 msgstr ""
 
-#: classes/Admin/Dashboard.php:139
+#: classes/Admin/Dashboard.php:95
+msgid "The changes were not saved. Please try again."
+msgstr ""
+
+#: classes/Admin/Dashboard.php:96
+msgid "Your session has expired. Copy your changes, reload the page and save again."
+msgstr ""
+
+#: classes/Admin/Dashboard.php:97
+msgid "The changes were not saved: no connection to the server."
+msgstr ""
+
+#: classes/Admin/Dashboard.php:98
+msgid "Insert"
+msgstr ""
+
+#: classes/Admin/Dashboard.php:147
 msgid "Add New"
 msgstr ""
 
-#: classes/Admin/Dashboard.php:178
+#: classes/Admin/Dashboard.php:186
 msgid "Update"
 msgstr ""
 
-#: classes/Admin/Demo.php:18
+#: classes/Admin/Demo.php:26
 msgid "Simple Floating Menu"
 msgstr ""
 
-#: classes/Admin/Demo.php:22
+#: classes/Admin/Demo.php:28
+msgid "Home, email and phone in a compact bar."
+msgstr ""
+
+#: classes/Admin/Demo.php:32
 msgid "Social Media Menu"
 msgstr ""
 
-#: classes/Admin/Demo.php:26
+#: classes/Admin/Demo.php:34
+msgid "Links to your social profiles."
+msgstr ""
+
+#: classes/Admin/Demo.php:38
 msgid "Navigation Menu"
 msgstr ""
 
-#: classes/Admin/Demo.php:30
+#: classes/Admin/Demo.php:40
+msgid "Links to the main pages of the site."
+msgstr ""
+
+#: classes/Admin/Demo.php:44
 msgid "Quick Actions Menu"
 msgstr ""
 
-#: classes/Admin/Demo.php:36
-msgid "Share Buttons"
-msgstr ""
-
-#: classes/Admin/Demo.php:41
-msgid "Save Content"
-msgstr ""
-
 #: classes/Admin/Demo.php:46
-msgid "Messaging"
+msgid "Quick links to the pages your visitors need most."
 msgstr ""
 
-#: classes/Admin/Demo.php:61
-msgid "Scrolling"
+#: classes/Admin/Demo.php:51
+msgid "Ask AI: Summarize the Page"
 msgstr ""
 
-#: classes/Admin/Demo.php:66
-msgid "Icon animations"
+#: classes/Admin/Demo.php:53
+msgid "Visitors summarize the page in ChatGPT, Claude, Gemini or Perplexity."
+msgstr ""
+
+#: classes/Admin/Demo.php:57
+msgid "Article Tools"
+msgstr ""
+
+#: classes/Admin/Demo.php:59
+msgid "Summarize with AI, share, copy the link, print and back to top."
+msgstr ""
+
+#: classes/Admin/Demo.php:63
+msgid "Local Business Contact"
+msgstr ""
+
+#: classes/Admin/Demo.php:65
+msgid "Call (on phones, during opening hours), WhatsApp, email and directions."
+msgstr ""
+
+#: classes/Admin/Demo.php:69
+msgid "Mobile Bottom Bar"
 msgstr ""
 
 #: classes/Admin/Demo.php:71
-msgid "Actions"
+msgid "An app-like bar at the bottom of phones: Home, Shop, Cart, Account, Call."
 msgstr ""
 
-#: classes/Admin/Demo.php:77
-msgid "Show after Position "
+#: classes/Admin/Demo.php:76
+msgid "Shop Quick Actions"
+msgstr ""
+
+#: classes/Admin/Demo.php:78
+msgid "Cart, account, wishlist, product search and support."
 msgstr ""
 
 #: classes/Admin/Demo.php:82
-msgid " Hide after Position "
+msgid "Weekend Promo"
 msgstr ""
 
-#: classes/Admin/Demo.php:87
-msgid "Menu with Custom Radius"
+#: classes/Admin/Demo.php:84
+msgid "A discount button with a popup, shown on weekends only."
 msgstr ""
 
-#: classes/Admin/Demo.php:92
-msgid "Horizontal Menu"
+#: classes/Admin/Demo.php:88
+msgid "Share"
 msgstr ""
 
-#: classes/Admin/Demo.php:98
+#: classes/Admin/Demo.php:90
+msgid "The share menu of the device, X, LinkedIn, Bluesky, Threads, WhatsApp and email."
+msgstr ""
+
+#: classes/Admin/Demo.php:94
+#: classes/Admin/Demo.php:164
 msgid "Contact"
 msgstr ""
 
-#: classes/Admin/Demo.php:107
-msgid "Load Example"
+#: classes/Admin/Demo.php:96
+msgid "Email, phone and a note with the opening hours."
+msgstr ""
+
+#: classes/Admin/Demo.php:100
+msgid "Messaging"
+msgstr ""
+
+#: classes/Admin/Demo.php:102
+msgid "Share the page in WhatsApp, Telegram, Line, Teams or by email."
+msgstr ""
+
+#: classes/Admin/Demo.php:106
+msgid "Save Content"
+msgstr ""
+
+#: classes/Admin/Demo.php:108
+msgid "Save the page to Instapaper, Flipboard or Evernote."
+msgstr ""
+
+#: classes/Admin/Demo.php:112
+msgid "Horizontal Menu"
+msgstr ""
+
+#: classes/Admin/Demo.php:114
+msgid "A horizontal bar with text under the icons."
 msgstr ""
 
 #: classes/Admin/Demo.php:118
-msgid "Name"
+msgid "Scrolling"
 msgstr ""
 
-#: classes/Admin/Demo.php:121
-msgid "Preview Link"
+#: classes/Admin/Demo.php:120
+msgid "Jump to the sections of a long page, to the top or to the bottom."
 msgstr ""
 
 #: classes/Admin/Demo.php:124
-msgid "Action"
+msgid "Actions"
 msgstr ""
 
-#: classes/Admin/Demo.php:133
-msgid "Preview"
+#: classes/Admin/Demo.php:126
+msgid "Print, download, popup, email, phone and search."
+msgstr ""
+
+#: classes/Admin/Demo.php:130
+msgid "Translate"
+msgstr ""
+
+#: classes/Admin/Demo.php:132
+msgid "Translate the page into other languages with Google Translate."
+msgstr ""
+
+#: classes/Admin/Demo.php:136
+msgid "Show / Hide on Scroll"
 msgstr ""
 
 #: classes/Admin/Demo.php:138
-msgid "Download"
+msgid "The menu appears after the page is scrolled. It can also hide on scroll: Settings > Show on Scroll & Timer."
 msgstr ""
 
 #: classes/Admin/Demo.php:142
+msgid "Icon with Text"
+msgstr ""
+
+#: classes/Admin/Demo.php:144
+msgid "Icons with a caption under them."
+msgstr ""
+
+#: classes/Admin/Demo.php:148
+msgid "Icon Animations"
+msgstr ""
+
+#: classes/Admin/Demo.php:150
+msgid "Animated icons that draw attention."
+msgstr ""
+
+#: classes/Admin/Demo.php:154
+msgid "Menu with Custom Radius"
+msgstr ""
+
+#: classes/Admin/Demo.php:156
+msgid "Custom corner radius for icons and labels."
+msgstr ""
+
+#: classes/Admin/Demo.php:165
+msgid "Social & Share"
+msgstr ""
+
+#: classes/Admin/Demo.php:166
+msgid "Navigation"
+msgstr ""
+
+#: classes/Admin/Demo.php:167
+msgid "Tools & AI"
+msgstr ""
+
+#: classes/Admin/Demo.php:168
+msgid "Shop"
+msgstr ""
+
+#: classes/Admin/Demo.php:169
+msgid "Styles & Effects"
+msgstr ""
+
+#: classes/Admin/Demo.php:198
+msgid "Templates"
+msgstr ""
+
+#: classes/Admin/Demo.php:202
+msgid "Creating…"
+msgstr ""
+
+#: classes/Admin/Demo.php:203
+msgid "The menu could not be created. Please try again."
+msgstr ""
+
+#: classes/Admin/Demo.php:204
+msgid "The previews could not be loaded."
+msgstr ""
+
+#: classes/Admin/Demo.php:208
+msgid "A new menu is created from the template in test mode: only administrators see it until you set it to Live. Templates marked Pro need Float Menu Pro."
+msgstr ""
+
+#: classes/Admin/Demo.php:211
+msgid "Close"
+msgstr ""
+
+#: classes/Admin/Demo.php:218
+msgid "Categories"
+msgstr ""
+
+#: classes/Admin/Demo.php:220
+#: classes/Admin/ListTable.php:426
+msgid "All"
+msgstr ""
+
+#: classes/Admin/Demo.php:255
+msgid "Use template"
+msgstr ""
+
+#: classes/Admin/Demo.php:259
 msgid "Available in Pro"
+msgstr ""
+
+#: classes/Admin/Demo.php:264
+msgid "Live demo"
 msgstr ""
 
 #: classes/Admin/ImporterExporter.php:36
@@ -980,12 +1224,15 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: classes/Admin/ImporterExporter.php:81 classes/Admin/ImporterExporter.php:94
+#: classes/Admin/ImporterExporter.php:81
+#: classes/Admin/ImporterExporter.php:94
 msgid "Please select a file to import"
 msgstr ""
 
-#: classes/Admin/ImporterExporter.php:82 classes/Admin/ImporterExporter.php:89
-#: classes/Admin/ImporterExporter.php:95 classes/Admin/ImporterExporter.php:105
+#: classes/Admin/ImporterExporter.php:82
+#: classes/Admin/ImporterExporter.php:89
+#: classes/Admin/ImporterExporter.php:95
+#: classes/Admin/ImporterExporter.php:105
 msgid "Error"
 msgstr ""
 
@@ -1021,64 +1268,142 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: classes/Admin/ListTable.php:113
-msgid "Tag"
+#: classes/Admin/ListTable.php:112
+msgid "Items"
 msgstr ""
 
-#: classes/Admin/ListTable.php:115 classes/Admin/ListTable.php:118
+#: classes/Admin/ListTable.php:113
+msgid "Shown on"
+msgstr ""
+
+#: classes/Admin/ListTable.php:115
+msgid "Test mode"
+msgstr ""
+
+#: classes/Admin/ListTable.php:116
+#: classes/Admin/ListTable.php:119
 msgid "The item will only be displayed for administrators."
 msgstr ""
 
-#: classes/Admin/ListTable.php:153
-msgid "UnTitle"
+#: classes/Admin/ListTable.php:156
+#: classes/Admin/ListTable.php:331
+msgid "(no title)"
 msgstr ""
 
-#: classes/Admin/ListTable.php:154
-msgid "Click for Deactivate."
+#: classes/Admin/ListTable.php:157
+msgid "Active. Click to turn off."
 msgstr ""
 
-#: classes/Admin/ListTable.php:155
-msgid "Click for Activate."
+#: classes/Admin/ListTable.php:158
+msgid "Off. Click to activate."
 msgstr ""
 
-#: classes/Admin/ListTable.php:156 classes/Admin/ListTable.php:165
+#: classes/Admin/ListTable.php:159
+#: classes/Admin/ListTable.php:168
 msgid "OFF"
 msgstr ""
 
-#: classes/Admin/ListTable.php:158 classes/Admin/ListTable.php:167
+#: classes/Admin/ListTable.php:161
+#: classes/Admin/ListTable.php:170
 msgid "ON"
 msgstr ""
 
-#: classes/Admin/ListTable.php:162
-msgid "Click for OFF."
+#: classes/Admin/ListTable.php:165
+msgid "Visible only to administrators. Click to show to everyone."
 msgstr ""
 
-#: classes/Admin/ListTable.php:163
-msgid "Click for ON."
+#: classes/Admin/ListTable.php:166
+msgid "Click to show only to administrators."
 msgstr ""
 
-#: classes/Admin/ListTable.php:293
-msgid "Delate"
+#: classes/Admin/ListTable.php:190
+msgid "Copied"
 msgstr ""
 
-#: classes/Admin/ListTable.php:296
+#: classes/Admin/ListTable.php:190
+msgid "Copy"
+msgstr ""
+
+#: classes/Admin/ListTable.php:242
+msgid "No items"
+msgstr ""
+
+#. translators: %d: number of items
+#: classes/Admin/ListTable.php:246
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of other display rules
+#: classes/Admin/ListTable.php:266
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: classes/Admin/ListTable.php:371
+msgid "Activate"
+msgstr ""
+
+#: classes/Admin/ListTable.php:372
+msgid "Deactivate"
+msgstr ""
+
+#: classes/Admin/ListTable.php:373
 msgid "Test mode ON"
 msgstr ""
 
-#: classes/Admin/ListTable.php:297
+#: classes/Admin/ListTable.php:374
 msgid "Test mode OFF"
 msgstr ""
 
-#: classes/Admin/ListTable.php:346
+#: classes/Admin/ListTable.php:423
 msgid "Filter by tag"
 msgstr ""
 
-#: classes/Admin/ListTable.php:349
-msgid "All"
+#: classes/Admin/ListTable.php:439
+msgid "Filter"
 msgstr ""
 
-#: classes/Admin/ListTable.php:362
-msgid "Filter"
+#: classes/Admin/Preview.php:71
+msgid "Live Preview"
+msgstr ""
+
+#: classes/Admin/Preview.php:72
+msgid "Preview"
+msgstr ""
+
+#: classes/Admin/Preview.php:73
+msgid "Hide preview"
+msgstr ""
+
+#: classes/Admin/Preview.php:74
+msgid "Desktop"
+msgstr ""
+
+#: classes/Admin/Preview.php:75
+msgid "Mobile"
+msgstr ""
+
+#: classes/Admin/Preview.php:76
+msgid "Refresh"
+msgstr ""
+
+#: classes/Admin/Preview.php:77
+msgid "All items are shown. Display rules apply on the site only."
+msgstr ""
+
+#: classes/Admin/Preview.php:78
+msgid "Links and actions are disabled in the preview."
+msgstr ""
+
+#: classes/Admin/Preview.php:79
+msgid "The preview could not be updated."
+msgstr ""
+
+#: classes/Admin/Preview.php:80
+msgid "Add an item to see the menu."
 msgstr ""
 
 #: classes/Admin/SupportForm.php:24
@@ -1137,34 +1462,203 @@ msgstr ""
 msgid "Please fill in all the form fields below."
 msgstr ""
 
-#: float-menu.php:147 float-menu.php:158
+#: float-menu.php:160
+#: float-menu.php:171
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: includes/class-wow-company.php:27
+#: includes/class-wow-company.php:29
 msgid "WordPress plugins from Wow-Company"
 msgstr ""
 
-#: includes/class-wow-company.php:28
+#: includes/class-wow-company.php:31
 msgid "Wow Plugins"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Float Menu Lite"
+#: includes/class-wow-company.php:32
+msgid "All Products"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid "https://wow-estore.com/item/float-menu-pro/"
+#: includes/page-welcome.php:20
+msgid "WordPress plugins"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid "Easily create floating menus of varying complexity"
+#: includes/page-welcome.php:25
+msgid "Floating menus of any complexity, with live preview and templates."
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "Wow-Company"
+#: includes/page-welcome.php:32
+msgid "Create and set up modal windows and popups in a few clicks."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://wow-estore.com"
+#: includes/page-welcome.php:39
+msgid "Floating buttons that stay in view and lead to pages and actions."
+msgstr ""
+
+#: includes/page-welcome.php:46
+msgid "Add your own HTML, CSS and JavaScript to pages, posts and the whole site."
+msgstr ""
+
+#: includes/page-welcome.php:53
+msgid "Hover effects for images, buttons and other elements, without code."
+msgstr ""
+
+#: includes/page-welcome.php:59
+msgid "Compact side navigation panels with attractive designs."
+msgstr ""
+
+#: includes/page-welcome.php:66
+msgid "Popups with any content, triggers and display rules."
+msgstr ""
+
+#: includes/page-welcome.php:73
+msgid "Stylish responsive buttons with CSS effects and badges."
+msgstr ""
+
+#: includes/page-welcome.php:80
+msgid "Sticky floating buttons that perform any action on your site."
+msgstr ""
+
+#: includes/page-welcome.php:87
+msgid "A bright bubble menu for your WordPress site."
+msgstr ""
+
+#: includes/page-welcome.php:94
+msgid "Build online calculators for your site."
+msgstr ""
+
+#: includes/page-welcome.php:101
+msgid "Countdowns, counters and timers with a live preview."
+msgstr ""
+
+#: includes/page-welcome.php:108
+msgid "An HTML editor with code highlighting for Contact Form 7."
+msgstr ""
+
+#: includes/page-welcome.php:114
+msgid "Social proof popups and real-time notifications that motivate visitors to act."
+msgstr ""
+
+#: includes/page-welcome.php:121
+msgid "Standard, floating, social sharing and print buttons."
+msgstr ""
+
+#: includes/page-welcome.php:128
+msgid "Floating, vertical, dropdown and right-click menus."
+msgstr ""
+
+#: includes/page-welcome.php:135
+msgid "Markdown formatting in comments."
+msgstr ""
+
+#: includes/page-welcome.php:141
+msgid "Subscription forms with a viral effect."
+msgstr ""
+
+#: includes/page-welcome.php:147
+msgid "Online documentation for your products, services and projects."
+msgstr ""
+
+#: includes/page-welcome.php:153
+msgid "WordPress themes"
+msgstr ""
+
+#: includes/page-welcome.php:158
+msgid "A knowledge base theme for WordPress."
+msgstr ""
+
+#: includes/page-welcome.php:165
+msgid "A lightweight, minimalist and mobile-friendly theme."
+msgstr ""
+
+#: includes/page-welcome.php:171
+msgid "A knowledge base, help desk, wiki or product documentation site."
+msgstr ""
+
+#: includes/page-welcome.php:178
+msgid "A fast, minimalist theme focused on typography and readability."
+msgstr ""
+
+#: includes/page-welcome.php:185
+msgid "A theme for knowledge bases, help desks and documentation."
+msgstr ""
+
+#: includes/page-welcome.php:191
+msgid "Mac apps for site owners"
+msgstr ""
+
+#: includes/page-welcome.php:192
+msgid "Native macOS utilities for auditing, monitoring and optimizing your sites. They run on your Mac, not on your server."
+msgstr ""
+
+#: includes/page-welcome.php:198
+msgid "See what your WordPress site reveals: version, theme, plugins and other public fingerprints."
+msgstr ""
+
+#: includes/page-welcome.php:204
+msgid "SEO checks: meta tags, structured data, Open Graph, backlinks, LLM mentions and more."
+msgstr ""
+
+#: includes/page-welcome.php:210
+msgid "Everything a URL can tell: headers, redirects, certificates, DNS and the technology stack."
+msgstr ""
+
+#: includes/page-welcome.php:216
+msgid "Find broken links, missing images and redirect chains before your visitors do."
+msgstr ""
+
+#: includes/page-welcome.php:222
+msgid "Compress images and compare the result side by side."
+msgstr ""
+
+#: includes/page-welcome.php:228
+msgid "Uptime monitoring with a notification the moment a site stops responding."
+msgstr ""
+
+#: includes/page-welcome.php:234
+msgid "See your site as visitors from any country see it: content, redirects and prices."
+msgstr ""
+
+#: includes/page-welcome.php:240
+msgid "Websites"
+msgstr ""
+
+#: includes/page-welcome.php:245
+msgid "Find the right online calculator: finance, health, math and more."
+msgstr ""
+
+#: includes/page-welcome.php:251
+msgid "Online calculators and converters for everyday tasks."
+msgstr ""
+
+#: includes/page-welcome.php:269
+msgid "WordPress plugins, themes and Mac apps for site owners. It started as a hobby and turned into a daily job."
+msgstr ""
+
+#: includes/page-welcome.php:271
+msgid "Sections"
+msgstr ""
+
+#: includes/page-welcome.php:299
+msgid "WordPress.org"
+msgstr ""
+
+#: includes/page-welcome.php:304
+msgid "Pro version"
+msgstr ""
+
+#: includes/page-welcome.php:309
+msgid "View app"
+msgstr ""
+
+#: includes/page-welcome.php:311
+msgid "macOS"
+msgstr ""
+
+#: includes/page-welcome.php:315
+msgid "Visit site"
+msgstr ""
+
+#: includes/page-welcome.php:326
+msgid "See all apps"
 msgstr ""

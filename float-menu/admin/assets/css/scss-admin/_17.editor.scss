@@ -1,0 +1,203 @@
+// Menu editor: Save always at hand, status switch, item heading buttons,
+// list toggles, Ask AI prompt, items toolbar, save error
+
+// Save is always at hand: a sticky sidebar on wide screens, a floating button on narrow ones
+.wpie-settings__sidebar > .wpie-sidebar:first-child {
+  @media screen and (min-width: 1024px) {
+    position: sticky;
+    top: 52px;
+  }
+}
+
+.wpie-sidebar .wpie-action__btn {
+  @media screen and (max-width: 1023px) {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .button-primary {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+// Status: Live / Test / Off
+.wpie-state-field {
+  flex-direction: column;
+}
+
+.wpie-state {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 12px 4px 4px; // room for the field title on the border
+  border: 1px solid var(--wpie-field-border);
+  border-radius: 4px;
+  background-color: #f6f7f7;
+
+  &__option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    span {
+      display: block;
+      padding: 6px 4px;
+      border-radius: 3px;
+      text-align: center;
+      font-weight: 500;
+      color: #50575e;
+    }
+
+    &:hover span {
+      background-color: #ffffff;
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--wpie-color-blue);
+      outline-offset: 1px;
+    }
+
+    // WCAG AA contrast with the white text
+    &.is-live input:checked + span {
+      background-color: #1a7f37;
+      color: #ffffff;
+    }
+
+    &.is-test input:checked + span {
+      background-color: #9a5400;
+      color: #ffffff;
+    }
+
+    &.is-off input:checked + span {
+      background-color: #646970;
+      color: #ffffff;
+    }
+  }
+
+  &__hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #646970;
+
+    span {
+      display: none;
+    }
+  }
+}
+
+.wpie-state-field {
+  @each $state in live, test, off {
+    &:has(input[value="#{$state}"]:checked) .wpie-state__hint .is-#{$state} {
+      display: inline;
+    }
+  }
+}
+
+// Item heading: duplicate / remove buttons
+.wpie-item_heading {
+  button.wpie-icon {
+    margin: -4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font-size: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgba(var(--wpie-rgb-dark), 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--wpie-color-blue);
+      outline-offset: 1px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wpie-color-blue);
+    outline-offset: -2px;
+  }
+}
+
+// List: Off is neutral, Test mode is amber
+.wpie-toogle {
+  &.is-off {
+    background-color: #e6e7e8;
+
+    span,
+    &:focus span,
+    &:hover span {
+      background-color: #8c8f94;
+    }
+  }
+
+  &.is-on.is-test {
+    background-color: #fce8b2;
+
+    span,
+    &:focus span,
+    &:hover span {
+      background-color: #9a5400;
+    }
+  }
+}
+
+// Ask AI prompt
+.wpie-field[data-field-box="menu_1-ai_prompt"] textarea {
+  min-height: 72px;
+}
+
+.wpie-placeholders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+
+  &__label {
+    font-size: 12px;
+    color: #646970;
+  }
+
+  .button-small {
+    font-family: Consolas, Monaco, monospace;
+  }
+}
+
+// Expand all / Collapse all
+.wpie-items__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #c3c4c7;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Save error
+.wpie-notice.notice-error {
+  background-color: var(--wpie-color-danger);
+  max-width: min(560px, calc(100vw - 40px));
+}

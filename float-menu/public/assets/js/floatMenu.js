@@ -44,6 +44,7 @@ class FloatMenu {
         this.labels = floatmenuElement.querySelectorAll(`.fm-label`);
 
         if (this.items.length === 0) {
+            this.element.remove();
             return;
         }
 
@@ -429,6 +430,8 @@ class FloatMenu {
             this.setSubProperties(sub, effect, position);
 
             const link = sub.querySelector('.fm-link');
+            link.setAttribute('aria-haspopup', 'true');
+            link.setAttribute('aria-expanded', 'false');
 
             if (open === 'click' || this._isMobile()) {
 
@@ -456,6 +459,7 @@ class FloatMenu {
                     sub.classList.toggle(`-active`);
                     // link.classList.toggle(`-active`);
                     activeSub = sub.classList.contains(`-active`) ? sub : null;
+                    link.setAttribute('aria-expanded', activeSub === sub ? 'true' : 'false');
 
                     if (position === 'circular') {
                         link.classList.toggle(`-label-hidden`);
@@ -470,6 +474,7 @@ class FloatMenu {
                 sub.addEventListener('mouseenter', () => {
                     const link = sub.querySelector('.fm-link');
                     sub.classList.add(`-active`);
+                    link.setAttribute('aria-expanded', 'true');
                     if (!link.classList.contains('-active')) {
                         link.classList.add(`-active`);
                     }
@@ -497,11 +502,27 @@ class FloatMenu {
                 activeSub = null;
             }
         });
+
+        // Escape closes the open submenu and returns the focus to its button.
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') {
+                return;
+            }
+
+            this.element.querySelectorAll('.fm-has-sub.-active').forEach((sub) => {
+                this.closeSubMenu(sub, position);
+                if (sub.contains(document.activeElement)) {
+                    sub.querySelector('.fm-link')?.focus();
+                }
+            });
+            activeSub = null;
+        });
     };
 
     closeSubMenu(sub, position) {
         const link = sub.querySelector('.fm-link');
         sub.classList.remove(`-active`);
+        link.setAttribute('aria-expanded', 'false');
 
         if (!link.classList.contains('fm-hold-open')) {
             link.classList.remove(`-active`);

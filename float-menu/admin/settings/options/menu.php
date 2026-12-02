@@ -19,7 +19,7 @@ $args = [
 				'type'  => 'select',
 				'title' => __( 'Font Family', 'float-menu' ),
 				'atts'  => [
-					'inherit'         => __( 'Use Your Themes', 'float-menu' ),
+					'inherit'         => __( 'Theme Font', 'float-menu' ),
 					'Tahoma'          => __( 'Tahoma', 'float-menu' ),
 					'Georgia'         => __( 'Georgia', 'float-menu' ),
 					'Comic Sans MS'   => __( 'Comic Sans MS', 'float-menu' ),
@@ -50,6 +50,18 @@ $args = [
 			],
 		],
 		[
+			'item_colors' => [
+				'type'    => 'select',
+				'title'   => __( 'Colors', 'float-menu' ),
+				// Items saved before this option have their own colors.
+				'val'     => 'custom',
+				'atts'    => [
+					'menu'   => __( 'Menu colors', 'float-menu' ),
+					'custom' => __( 'Custom', 'float-menu' ),
+				],
+				'tooltip' => __( 'Menu colors are set once for all items: Settings > Appearance.', 'float-menu' ),
+			],
+
 			'color' => [
 				'type'  => 'text',
 				'val'   => '#ffffff',
@@ -179,6 +191,9 @@ $args = [
 		],
 	],
 ];
+
+// The tabs of an item: what the button does comes first.
+$args = array_merge( array_flip( [ 'type', 'icon', 'style', 'attributes' ] ), $args );
 
 $args = apply_filters( WOWP_Plugin::PREFIX . '_menu_options', $args );
 

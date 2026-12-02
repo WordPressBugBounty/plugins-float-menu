@@ -1,0 +1,13 @@
+// Visitors who asked the system to reduce motion
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu,
+  .floating-menu *,
+  .floating-menu *::before,
+  .floating-menu *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}

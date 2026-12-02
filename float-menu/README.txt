@@ -2,10 +2,10 @@
 Contributors: Wpcalc, lobov
 Donate link: https://wow-estore.com/item/float-menu-pro/
 Tags: floating menu, sticky menu, menu, navigation, side menu
-Requires at least: 4.3
-Tested up to: 7.1
+Requires at least: 5.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 7.2.5
+Stable tag: 8.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,8 +19,9 @@ Float Menu is a **free WordPress plugin** to create and place a unique floating 
 
 ### 🌟 Features:
 - Floating menu that stays on the screen.
-- **Lightweight & fast** – does not slow down your site.
-- **Easy customization** – change colors, icons, and position.
+- **Live preview** – see the menu on a desktop or a phone screen while you edit it.
+- **Templates** – start from a ready-made menu.
+- **Lightweight & fast** – icons are inline SVG, no jQuery on your pages.
 - Works with **any WordPress theme**.
 
 ✅ **Enhance usability and user experience with Float Menu!**
@@ -37,15 +38,17 @@ The Float Menu makes user interaction with the site more comfortable. It can inc
 - Position menu **left or right**.
 - Choose from **4 button shapes**: Square, Round, Rounded, Rounded-out.
 - Adjust **spacing between menu items**.
-- Set **custom colors** for buttons and icons.
-- Use **2000+ Font Awesome 7 icons**.
-- **Load demo configuration** – get started quickly with pre-made examples.
-- **Test Mode** – show the menu only to administrators while configuring settings.
+- **Menu colors** – set the colors once for all items, or own colors for any item.
+- Use **2000+ Font Awesome 7 icons**, shown as inline SVG.
+- **Live preview** – the menu on a desktop or a phone screen, next to the settings.
+- **Template gallery** – start from a ready-made menu with a live preview.
+- **Live, Test or Off** – in Test mode only administrators see the menu while you set it up.
 
 ### 🔗 **Link & Accessibility Options**
 - Open links in a **new window**.
 - Set **custom attributes**: `ID`, `Class`, `rel`, `aria-label`.
-- **Hide the menu** on small or large devices.
+- **Hide the menu** below or above a screen width – checked in the browser, so it works with page caching.
+- **Tap to Show Label** – on touch screens the first tap shows the label, the second one opens the link.
 
 ### ⚡ **Performance & SEO**
 - **Lightweight and fast** – does not slow down your site.
@@ -55,7 +58,7 @@ The Float Menu makes user interaction with the site more comfortable. It can inc
 
 = 🚀 Ideal Uses =
 Float Menu is highly versatile and can be used for various scenarios:
-- **Instant Messaging**: Add quick-access buttons for WhatsApp, Telegram, Skype, or Messenger.
+- **Instant Messaging**: Add quick-access buttons for WhatsApp, Telegram, Viber, or Messenger.
 - **Floating CTA**: Keep "Book Now" or "Get a Quote" buttons always visible to boost sales.
 - **Mobile App Experience**: Create a professional bottom or side navigation bar for mobile users.
 - **Quick Support**: Provide easy access to your Help Center, FAQs, or Support tickets.
@@ -68,40 +71,29 @@ Float Menu is highly versatile and can be used for various scenarios:
 
 = Pro Version =
 
-Unlock **advanced features** and take your floating menus to the next level with Float Menu Pro!
+Float Menu Pro adds everything you need for real sites. [See the live demo](https://demo.wow-estore.com/float-menu-pro/).
 
-### 🎨 **More Customization**
-- **Create submenus** – supports a single submenu level.
-- **Hold label open** – keep menu labels visible.
-- **Vertical alignment** – align menus precisely.
-- **Extra text & label fonts** – display detailed descriptions with custom fonts.
-- **Custom icons** – upload your own icons.
-- **Icon settings** – rotate, flip, and customize icons.
+### 🤖 **Ask AI, share and more buttons**
+- **Ask AI** – visitors summarize the page in ChatGPT, Claude, Gemini, Perplexity and 5 more AI assistants.
+- **Sharing** – 45 services, including Bluesky and Threads, and the share menu of the device.
+- **30+ item types** – popup, translate, search, print, copy the link, smooth scroll, next / previous post, download and more.
+- **22 templates** – contact, sharing, navigation, shop and AI menus.
 
-### 🔗 **More Functional Links**
-- **Translate page** – one-click website translation.
-- **Social sharing** – share content via Facebook, Twitter, etc.
-- **Next/Previous Post** – quick navigation between posts.
-- **Forced download** – enable direct file downloads.
-- **Smooth scrolling** – scroll to sections effortlessly.
-- **Scroll to top/bottom** – quick page navigation.
-- **Print page** – allow users to print the current page.
-- **Search integration** – add search functionality to the menu.
+### 🎨 **More design**
+- **Submenus** – under, above, at the side or in a circle.
+- **7 label effects**, hold the label open, extra text and fonts.
+- **Icons** – images, emoji, icon classes, rotation and animations.
 
-### 🎯 **More Display Rules**
-- **Show/hide based on scroll** – smart visibility control.
-- **User role permissions** – restrict menu by user role.
-- **Multilingual support** – adjust menus per language.
-- **Schedule menu display** – control when menus appear.
-- **Activate by URL** – display menus only on specific pages based on URL parameters.
-- **Activate by referrer URL** – show menus based on where users came from.
+### 🎯 **Show it where it matters**
+- **Pages** – page types, posts, pages, categories, tags, custom post types, taxonomies and WooCommerce pages, or everywhere except some of them.
+- **Visitors** – traffic source (search engines, social networks, AI assistants, other sites), new or returning visitors, page views, cookies, user roles and language.
+- **Time** – days, hours and dates, show on scroll or after a delay.
+- **Visibility of each item** – for example, a Call button only on phones during opening hours.
+- **Works with caching** – the rules that depend on the visitor are checked in the browser.
 
-### 📊 **Analytics & Performance**
-- **Google Analytics tracking** – track menu interactions and clicks.
-- **Browser compatibility control** – hide menus for outdated browsers.
-
-### 🔥 **Bonus Feature: Built-in Popup System**
-- **Create popups** – trigger popups when clicking menu items.
+### 📊 **See which buttons work**
+- **Click statistics** of every item for the last 30 days – no cookies, no personal data.
+- **Google Analytics events** for every item.
 
 👉 **[Upgrade to Pro](https://wow-estore.com/item/float-menu-pro/) and unlock all premium features!**
 
@@ -135,8 +127,8 @@ If the menu does not appear, it may be due to **caching**. Try the following ste
 = The menu is visible to the site administrator but not to users? =
 Check if the **"Test Mode"** option is enabled in the menu settings. If **Test Mode** is activated, the menu will be visible **only to the site administrator** (logged-in users with administrative rights). This is useful for configuring and testing your menu before making it public.
 
-= How do "Mobile Rules" work on mobile devices? =
-When **Mobile Rules** are enabled, the menu uses a two-step interaction on touch screens: the **first click** shows the menu item label (tooltip), and the **second click** opens the link. This prevents accidental navigation and improves user experience on mobile.
+= How does "Tap to Show Label" work on touch screens? =
+When **Tap to Show Label** is enabled (the **Settings** tab of the menu), the menu uses a two-step interaction on touch screens: the **first tap** shows the label of the item, and the **second tap** opens the link. This prevents accidental navigation and improves user experience on mobile.
 
 = Can I change the menu position or fix overlapping issues? =
 Yes! You can set the menu to appear on the **left or right side**. If the menu is hidden behind other elements or overlaps them, you can adjust the **Z-index** value in the settings. You can also use **Side Offset** and **Top Offset** to move the menu away from the edges or header.
@@ -151,19 +143,19 @@ The plugin includes an **Import/Export** feature. You can export all your menus 
 Most of these cases are very easy to set up:
 - **Messaging & Social**: Create a new item, pick a Font Awesome icon, and add your link (e.g., `https://wa.me/yournumber` for WhatsApp).
 - **Floating CTA & Support**: Use a standard link to your "Contact" or "Booking" page. In the **Pro version**, you can open these in a **Popup** for a better conversion rate.
-- **Mobile Experience**: Switch to the **Horizontal Layout**, position it at the bottom, and enable **Mobile Rules** to optimize label display on touch screens.
+- **Mobile Experience**: Switch to the **Horizontal Layout**, position it at the bottom, and enable **Tap to Show Label** to optimize label display on touch screens.
 - **Anchor Navigation**: Use links like `#section-id` to jump to specific parts of your page. The **Pro version** adds **Smooth Scrolling** for this.
 - **Membership Access**: Use the dedicated **Login, Register, and Logout** item types already included in the plugin.
 
 = Can I hide the menu on mobile or desktop? =
-Yes, the plugin includes **Responsive Visibility** settings. You can use the **"Hide on smaller screens"** option to disable the menu on mobile devices or **"Hide on larger screens"** to hide it on desktops. You can also set custom breakpoint values (in pixels) for these rules.
+Yes. On the **Targeting & Rules** tab, in **Devices & Screen Size**, use **"Hide below"** to hide the menu on screens up to a width (phones) or **"Hide above"** to hide it on screens from a width (desktops). The width is checked in the browser, so it works with page caching.
 
 = Can I display the menu only on specific pages? =
 Yes! In the **Lite version**, you can:
 - **Show the menu on all pages** of your website.
 - **Insert the menu manually** using a **shortcode** `[Float-Menu id="1"]` to display it only where needed.
 
-In the **Pro version**, you can set **advanced display rules** to show the menu only on specific pages, categories, post types, or based on user roles.
+In the **Pro version**, you can set **advanced display rules** to show the menu only on specific pages, categories, post types or WooCommerce pages, or based on the visitor, the traffic source, the user role and a schedule.
 
 = Can I use multiple menus on the same page? =
 Yes, you can create and display **multiple menus** on a single page. Each menu has its own settings and can be controlled separately.
@@ -172,7 +164,7 @@ Yes, you can create and display **multiple menus** on a single page. Each menu h
 If you're using a Multisite WordPress installation, **do not activate** the plugin for the entire network. Instead, activate it **individually on each site** where you need it.
 
 = Does Float Menu affect website performance? =
-No, **Float Menu is lightweight and optimized for speed**, ensuring minimal impact on your website's performance.
+No, **Float Menu is lightweight and optimized for speed**: the icons are inline SVG instead of an icon font, and the plugin does not need jQuery.
 
 ### 🌍 Compatibility & Accessibility
 - **RTL Ready** – Full support for right-to-left languages (Arabic, Hebrew, etc.).
@@ -204,9 +196,29 @@ No, **Float Menu is lightweight and optimized for speed**, ensuring minimal impa
 4. Click **Save** to apply changes.
 
 == Screenshots ==
-1. Menu
+1. The editor with the live preview of the menu.
+2. The template gallery.
+3. The list of menus.
+4. The Targeting & Rules tab.
+5. The menu on a site.
 
 == Changelog ==
+= 8.0.0 =
+* Added: Live preview of the menu in the editor, on a desktop or a phone screen.
+* Added: Template gallery with live previews, with the templates of Float Menu Pro to see what they can do.
+* Added: One Status switch for a menu: Live, Test (visible only to administrators) or Off.
+* Added: Menu colors: set the colors once for all items on the Settings tab; every item can still have its own colors.
+* Added: The list of menus shows the items of every menu, where it is shown, and the shortcode with a Copy button.
+* Improved: New design of the editor, the settings, the rules and the list of menus.
+* Improved: Font Awesome icons are inline SVG; the icon stylesheet is loaded only when a menu still needs it.
+* Improved: "Mobile Rules" is now "Tap to Show Label" on the Settings tab; the screen size options are now "Hide below" and "Hide above".
+* Improved: Accessibility of the menu: submenu buttons report whether they are open, and Escape closes an open submenu.
+* Improved: The Upgrade to Pro page compares the free and Pro versions.
+* Improved: The Wow Plugins page shows the current plugins of Wow-Company.
+* Fixed: A menu without items left an empty block on the page.
+* Removed: The Mac Apps page.
+* Changed: Requires WordPress 5.9 or later.
+
 = 7.2.5 =
 * Updated: The Pro features list now covers label effects, hold open / hover control, icon classes and the full set of media and navigation actions.
 * Improved: Security by adding a capability check to the settings save handler.

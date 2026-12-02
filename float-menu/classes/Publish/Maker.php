@@ -26,6 +26,11 @@ use FloatMenuLite\WOWP_Plugin;
 defined( 'ABSPATH' ) || exit;
 
 class Maker {
+	/**
+	 * Live preview in the editor: all items are rendered, display rules are not applied.
+	 */
+	public static bool $preview = false;
+
 	private $id;
 	private $param;
 	private int $count;
@@ -87,6 +92,19 @@ class Maker {
 
 		if ( isset( $param['labelSize'] ) && $param['labelSize'] !== '15' ) {
 			$properties['--fm-label-size'] = $param['labelSize'];
+		}
+
+		// Menu colors, used by the items with the 'Menu colors' option.
+		$menu_colors = [
+			'menu_color'   => '--fm-menu-color',
+			'menu_hcolor'  => '--fm-menu-hover-color',
+			'menu_bcolor'  => '--fm-menu-background',
+			'menu_hbcolor' => '--fm-menu-hover-background',
+		];
+		foreach ( $menu_colors as $key => $property ) {
+			if ( ! empty( $param[ $key ] ) ) {
+				$properties[ $property ] = $param[ $key ];
+			}
 		}
 
 		$properties = apply_filters( WOWP_Plugin::PREFIX . '_maker_properties', $properties, $param ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
@@ -178,54 +196,83 @@ class Maker {
 
 
 	private function create_items(): string {
-		$out  = '';
-		$menu = $this->menu;
+		$out     = '';
+		$visible = $this->get_visible_items();
 
-		for ( $i = 0; $i < $this->count; $i ++ ) {
-			$type = $menu['item_type'][ $i ] ?? '';
-
-			if ( $type === 'next_post' ) {
-				$next_post = get_next_post( true );
-				if ( empty( $next_post ) ) {
-					continue;
-				}
-			} elseif ( $type === 'previous_post' ) {
-				$previous_post = get_previous_post( true );
-				if ( empty( $previous_post ) ) {
-					continue;
-				}
-			} elseif ( $type === 'back' ) {
-				if ( empty( $_SERVER['HTTP_REFERER'] ) ) {
-					continue;
-				}
-			}
-
-			$next_i   = $i + 1;
-			$sub      = ! empty( $menu['item_sub'][ $i ] ) ? absint( $menu['item_sub'][ $i ] ) : 0;
-			$next_sub = ! empty( $menu['item_sub'][ $next_i ] ) ? absint( $menu['item_sub'][ $next_i ] ) : 0;
+		// The submenu structure is built from the visible items only, so a hidden item never leaves an unclosed list.
+		foreach ( $visible as $n => $i ) {
+			$sub      = $this->get_item_level( $i );
+			$next_sub = isset( $visible[ $n + 1 ] ) ? $this->get_item_level( $visible[ $n + 1 ] ) : 0;
 			$out      .= $this->create_item( $i, $sub, $next_sub );
-
 		}
 
 		return $out;
 	}
 
+	private function get_visible_items(): array {
+		$visible       = [];
+		$hide_children = false;
+
+		for ( $i = 0; $i < $this->count; $i ++ ) {
+			$sub = $this->get_item_level( $i );
+
+			if ( $sub === 0 ) {
+				$hide_children = false;
+			} elseif ( $hide_children ) {
+				// Sub items of a hidden parent are hidden too.
+				continue;
+			}
+
+			if ( ! $this->is_item_visible( $i ) ) {
+				$hide_children = ( $sub === 0 );
+				continue;
+			}
+
+			$visible[] = $i;
+		}
+
+		return $visible;
+	}
+
+	private function get_item_level( $i ): int {
+		return ! empty( $this->menu['item_sub'][ $i ] ) ? 1 : 0;
+	}
+
+	private function is_item_visible( $i ): bool {
+		if ( self::$preview ) {
+			return true;
+		}
+
+		$type = $this->menu['item_type'][ $i ] ?? '';
+
+		if ( $type === 'next_post' && empty( get_next_post( true ) ) ) {
+			return false;
+		}
+
+		if ( $type === 'previous_post' && empty( get_previous_post( true ) ) ) {
+			return false;
+		}
+
+		return (bool) apply_filters( WOWP_Plugin::PREFIX . '_maker_item_visible', true, $this->menu, $i ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+	}
+
 	private function create_item( $i, $sub, $next_sub ): string {
 		$item       = $this->create_link( $i );
 		$properties = $this->create_link_properties( $i );
+		$atts       = apply_filters( WOWP_Plugin::PREFIX . '_maker_item_atts', '', $this->menu, $i ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 
 		if ( $sub === 0 && $next_sub === 1 ) {
-			return "<li class='fm-item fm-has-sub' style='" . esc_attr( $properties ) . "'>
+			return "<li class='fm-item fm-has-sub' style='" . esc_attr( $properties ) . "'{$atts}>
                     {$item}
                     <ul class='fm-bar fm-sub'>";
 		}
 
 		if ( $sub === 1 && $next_sub === 0 ) {
-			return "<li class='fm-item' style='" . esc_attr( $properties ) . "'>{$item}</li>
+			return "<li class='fm-item' style='" . esc_attr( $properties ) . "'{$atts}>{$item}</li>
                 </ul></li>";
 		}
 
-		return "<li class='fm-item' style='" . esc_attr( $properties ) . "'>{$item}</li>";
+		return "<li class='fm-item' style='" . esc_attr( $properties ) . "'{$atts}>{$item}</li>";
 	}
 
 	private function create_link( $i ): string {
@@ -275,12 +322,22 @@ class Maker {
 		$menu = $this->menu;
 		$out  = '';
 
-		$data = [
-			'--fm-color'            => $menu['color'][ $i ] ?? '#ffffff',
-			'--fm-background'       => $menu['bcolor'][ $i ] ?? '#184c72',
-			'--fm-hover-color'      => $menu['hcolor'][ $i ] ?? '#ffffff',
-			'--fm-hover-background' => $menu['hbcolor'][ $i ] ?? '#184c72',
-		];
+		if ( ( $menu['item_colors'][ $i ] ?? 'custom' ) === 'menu' ) {
+			// Set on the item, so a sub item does not take the colors of its parent item.
+			$data = [
+				'--fm-color'            => 'var(--fm-menu-color, #ffffff)',
+				'--fm-background'       => 'var(--fm-menu-background, #184c72)',
+				'--fm-hover-color'      => 'var(--fm-menu-hover-color, #ffffff)',
+				'--fm-hover-background' => 'var(--fm-menu-hover-background, #184c72)',
+			];
+		} else {
+			$data = [
+				'--fm-color'            => $menu['color'][ $i ] ?? '#ffffff',
+				'--fm-background'       => $menu['bcolor'][ $i ] ?? '#184c72',
+				'--fm-hover-color'      => $menu['hcolor'][ $i ] ?? '#ffffff',
+				'--fm-hover-background' => $menu['hbcolor'][ $i ] ?? '#184c72',
+			];
+		}
 
 
 		if ( ! empty( $data ) ) {
@@ -367,7 +424,7 @@ class Maker {
 		switch ( $type ) {
 			case 'icon':
 				$icon = ! empty( $menu['item_icon'][ $i ] ) ? $menu['item_icon'][ $i ] : '';
-				$out  .= '<span class="' . esc_attr( $icon ) . '"></span>';
+				$out  .= $this->create_icon_glyph( $icon );
 				break;
 			case 'image':
 				$link = ! empty( $menu['item_custom_link'][ $i ] ) ? $menu['item_custom_link'][ $i ] : '';
@@ -376,7 +433,7 @@ class Maker {
 				break;
 			case 'class':
 				$icon = ! empty( $menu['icon_class'][ $i ] ) ? $menu['icon_class'][ $i ] : '';
-				$out  .= '<span class="' . esc_attr( $icon ) . '"></span>';
+				$out  .= Icons::is_font_awesome( $icon ) ? $this->create_icon_glyph( $icon ) : '<span class="' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
 				break;
 			case 'emoji':
 				$icon = ! empty( $menu['icon_emoji'][ $i ] ) ? $menu['icon_emoji'][ $i ] : '';
@@ -392,6 +449,21 @@ class Maker {
 		$out .= '</span>';
 
 		return $out;
+	}
+
+	/**
+	 * Font Awesome icon as inline SVG; the icon font is used when the icon is not known.
+	 */
+	private function create_icon_glyph( string $icon ): string {
+		$svg = Icons::svg( $icon );
+		if ( $svg !== '' ) {
+			// The wrapper keeps the styles, animations and rotation of '.fm-icon span', and the own classes of the icon.
+			$extra = Icons::extra_classes( $icon );
+
+			return '<span class="fm-svg' . ( $extra !== '' ? ' ' . esc_attr( $extra ) : '' ) . '" aria-hidden="true">' . $svg . '</span>';
+		}
+
+		return '<span class="' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
 	}
 
 	private function create_label( $i ): string {
@@ -430,7 +502,8 @@ class Maker {
 		$label = ! empty( $this->menu['item_tooltip'][ $i ] ) ? $this->menu['item_tooltip'][ $i ] : '';
 
 		if ( $this->menu['item_type'][ $i ] === 'search' ) {
-			$out .= '<input type="search" class="fm-input" name="s" placeholder="' . esc_attr( $label ) . '">';
+			$search_label = ! empty( $label ) ? $label : __( 'Search', 'float-menu' );
+			$out .= '<input type="search" class="fm-input" name="s" placeholder="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $search_label ) . '">';
 		} else if ( ! empty( $label ) ) {
 			if ( is_email( $label ) ) {
 				$out .= antispambot( $label );

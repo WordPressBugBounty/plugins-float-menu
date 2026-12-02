@@ -42,6 +42,7 @@ jQuery(document).ready(function ($) {
         $(selectors.color_picker).wpColorPicker({
             change: function (event, ui) {
                 $(selectors.item).wowFloatMenuLiveBuilder();
+                $(document).trigger('wpie:change');
             },
         });
 
@@ -58,6 +59,7 @@ jQuery(document).ready(function ($) {
 
             update: function (event, ui) {
                 $(selectors.item).wowFloatMenuLiveBuilder();
+                $(document).trigger('wpie:change');
             },
 
             sort: function (event, ui) {
@@ -86,6 +88,13 @@ jQuery(document).ready(function ($) {
         $(selectors.radius_label).each(radius_label);
 
         $(selectors.enable_tracking).each(enable_tracking);
+        $('[data-field="menu_1-item_colors"]').each(item_colors);
+        update_items_toolbar();
+    }
+
+    // 'Expand all / Collapse all' is shown only when the menu has items.
+    function update_items_toolbar() {
+        $('.wpie-items__toolbar').prop('hidden', $(selectors.item).length === 0);
     }
 
     function initialize_events() {
@@ -101,6 +110,8 @@ jQuery(document).ready(function ($) {
         $(selectors.settings).on('click', selectors.item_heading, item_toggle);
         $(document).on('click', selectors.delete_link, delete_menu);
         $(selectors.settings).on('click', selectors.item_duplicate, item_duplicate);
+        $(selectors.settings).on('click', '[data-wpie-items]', items_expand_collapse);
+        $(selectors.settings).on('change', '[data-field="menu_1-item_colors"]', item_colors);
 
         $(selectors.settings).on('change click keyup', selectors.item, function () {
             $(selectors.item).wowFloatMenuLiveBuilder();
@@ -158,6 +169,7 @@ jQuery(document).ready(function ($) {
             $(clonedItem).attr('open', '');
             item.after(clonedItem);
             set_up();
+            $(document).trigger('wpie:change');
         }
     }
 
@@ -224,7 +236,33 @@ jQuery(document).ready(function ($) {
 
         $(template).insertBefore($(selector));
 
+        // A new item uses the menu colors.
+        $(selector).prevAll('.wpie-item').first().find('[data-field="menu_1-item_colors"]').val('menu').trigger('change');
+
         set_up();
+        $(document).trigger('wpie:change');
+    }
+
+    // Color pickers of the item are shown for custom colors only.
+    function item_colors() {
+        const fields = get_parent_fields($(this));
+        const custom = $(this).val() !== 'menu';
+        ['color', 'hcolor', 'bcolor', 'hbcolor'].forEach((name) => {
+            fields.find(`[data-field-box="menu_1-${name}"]`).toggleClass('is-hidden', !custom);
+        });
+    }
+
+    // Expand or collapse all menu items; the state is saved with the menu.
+    function items_expand_collapse() {
+        const open = $(this).data('wpie-items') === 'expand';
+        $(selectors.item).each(function () {
+            if (open) {
+                $(this).attr('open', '');
+            } else {
+                $(this).removeAttr('open');
+            }
+            $(this).find('.wpie-item__toggle').first().val(open ? '1' : '0');
+        });
     }
 
     // Change the button Type
@@ -359,11 +397,27 @@ jQuery(document).ready(function ($) {
         const userConfirmed = confirm("Are you sure you want to remove this element?");
         if (userConfirmed) {
             const parent = $(this).closest('.wpie-item');
+            // Editors of the item are removed from TinyMCE too, so no orphaned instances are left.
+            $(parent).find('textarea.wpie-fulleditor, textarea.wpie-texteditor').each(function () {
+                if (this.id && window.wp?.editor?.remove) {
+                    try {
+                        wp.editor.remove(this.id);
+                    } catch (err) {
+                        // The editor was not initialized yet.
+                    }
+                }
+            });
             $(parent).remove();
+            update_items_toolbar();
+            $(document).trigger('wpie:change');
         }
     }
 
-    function item_toggle() {
+    function item_toggle(e) {
+        // Buttons in the heading (duplicate, remove) do not open or close the item.
+        if ($(e.target).closest('button').length) {
+            return;
+        }
         const parent = get_parent_fields($(this), '.wpie-item');
         const val = $(parent).attr('open') ? '0' : '1';
         $(parent).find('.wpie-item__toggle').val(val);
@@ -373,7 +427,9 @@ jQuery(document).ready(function ($) {
         const proceed = confirm("Are you sure want to Delete Menu?");
         if (!proceed) {
             e.preventDefault();
+            return;
         }
+        $(document).trigger('wpie:leave');
     }
 
     function get_parent_fields($el, $class = '.wpie-fields') {
