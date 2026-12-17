@@ -99,3 +99,87 @@
   margin-inline-end: 3px;
   color: var(--wpie-color-orange);
 }
+
+// Our SEO extensions on the right of the header (WOWP_Admin::extensions_promo()).
+// Logical properties only: the same rules work in the RTL stylesheet.
+.wpie-extensions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-inline-start: auto;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid #dcdcde;
+}
+
+.wpie-extensions__label {
+  max-width: 11em;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #646970;
+}
+
+.wpie-extensions__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+
+  img {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  &:hover .wpie-extensions__name {
+    color: rgb(var(--wpie-rgb-blurple));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wpie-color-blue);
+    outline-offset: 4px;
+    box-shadow: none;
+  }
+}
+
+.wpie-extensions__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.wpie-extensions__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2327;
+
+  &::after {
+    content: " \2197";
+    font-weight: 400;
+    color: #8c8f94;
+  }
+}
+
+.wpie-extensions__desc {
+  font-size: 12px;
+  color: #646970;
+}
+
+// Less room: the names only, then nothing.
+@media screen and (max-width: 1439px) {
+  .wpie-extensions__desc {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .wpie-extensions {
+    display: none;
+  }
+}

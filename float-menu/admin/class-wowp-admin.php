@@ -31,6 +31,7 @@ class WOWP_Admin {
 
 		add_action( 'wp_ajax_' . WOWP_Plugin::PREFIX . '_ajax_settings', [ Settings::class, 'save_item' ] );
 		add_action( WOWP_Plugin::PREFIX . '_admin_header_links', [ $this, 'plugin_links' ] );
+		add_action( WOWP_Plugin::PREFIX . '_admin_header_links', [ $this, 'extensions_promo' ], 20 );
 		add_filter( WOWP_Plugin::PREFIX . '_save_settings', [ $this, 'save_settings' ] );
 		add_action( WOWP_Plugin::PREFIX . '_admin_load_assets', [ $this, 'load_assets' ] );
 	}
@@ -58,6 +59,59 @@ class WOWP_Admin {
 		}
 
 		echo '</div>';
+	}
+
+	/**
+	 * Our SEO extensions on the right of the header. The links lead to the store of the browser in use:
+	 * Firefox Add-ons in Firefox, the Chrome Web Store in the others.
+	 */
+	public function extensions_promo(): void {
+		$is_firefox = ! empty( $GLOBALS['is_gecko'] ); // Set by WordPress from the user agent: Firefox.
+		$store      = $is_firefox ? 'firefox' : 'chrome';
+		$label      = $is_firefox ? __( 'SEO extensions for Firefox', 'float-menu' ) : __( 'SEO extensions for Chrome', 'float-menu' );
+		$img_url    = WOWP_Plugin::url() . 'includes/assets/img/';
+
+		// The visits from this header are counted by the stores.
+		$utm = [
+			'utm_source'   => 'wp-plugin',
+			'utm_medium'   => 'admin',
+			'utm_campaign' => WOWP_Plugin::SLUG,
+		];
+
+		$extensions = [
+			[
+				'name'    => 'Soft SEO',
+				'icon'    => 'SoftSEO.png',
+				'desc'    => __( 'SEO audit of any page', 'float-menu' ),
+				'chrome'  => 'https://chromewebstore.google.com/detail/soft-seo/dfilfogoaanmpjjlifgkbjlolclpbgcf',
+				'firefox' => 'https://addons.mozilla.org/firefox/addon/soft-seo/',
+			],
+			[
+				'name'    => 'Soft SEO Lab',
+				'icon'    => 'SoftSEOLab.png',
+				'desc'    => __( 'Keyword and competitor research', 'float-menu' ),
+				'chrome'  => 'https://chromewebstore.google.com/detail/soft-seo-lab/dfpcgfeomeidjnmfocaffbogpeknloij',
+				'firefox' => 'https://addons.mozilla.org/firefox/addon/soft-seo-lab/',
+			],
+		];
+
+		// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+		?>
+        <div class="wpie-extensions">
+            <span class="wpie-extensions__label"><?php echo esc_html( $label ); ?></span>
+			<?php foreach ( $extensions as $extension ) : ?>
+                <a class="wpie-extensions__item" href="<?php echo esc_url( add_query_arg( $utm, $extension[ $store ] ) ); ?>" target="_blank" rel="noopener">
+                    <img src="<?php echo esc_url( $img_url . $extension['icon'] ); ?>" width="32" height="32" alt="">
+                    <span class="wpie-extensions__text">
+                        <span class="wpie-extensions__name"><?php echo esc_html( $extension['name'] ); ?></span>
+                        <span class="wpie-extensions__desc"><?php echo esc_html( $extension['desc'] ); ?></span>
+                    </span>
+                    <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'float-menu' ); ?></span>
+                </a>
+			<?php endforeach; ?>
+        </div>
+		<?php
+		// phpcs:enable
 	}
 
 	public function save_settings( $request ) {

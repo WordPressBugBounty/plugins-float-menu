@@ -1,6 +1,6 @@
 <?php
 /**
- * The page of the 'Wow Plugins' menu: plugins, themes, Mac apps and websites of Wow-Company.
+ * The page of the 'Wow Plugins' menu: plugins, themes, Mac apps, browser extensions and websites of Wow-Company.
  * The same file is in every plugin of Wow-Company (see class-wow-company.php).
  */
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 $wow_img_url = plugin_dir_url( __FILE__ ) . 'assets/img/';
 
-// Links to the Mac apps: the visits from this page are counted by the app store.
+// Links to the Mac apps and the browser extensions: the visits from this page are counted by the stores.
 $wow_apps_utm = [
 	'utm_source'   => 'wp-plugin',
 	'utm_medium'   => 'admin',
@@ -16,7 +16,7 @@ $wow_apps_utm = [
 ];
 
 $wow_sections = [
-	'plugins'  => [
+	'plugins'    => [
 		'title' => __( 'WordPress plugins', 'float-menu' ),
 		'items' => [
 			[
@@ -149,7 +149,7 @@ $wow_sections = [
 			],
 		],
 	],
-	'themes'   => [
+	'themes'     => [
 		'title' => __( 'WordPress themes', 'float-menu' ),
 		'items' => [
 			[
@@ -187,7 +187,7 @@ $wow_sections = [
 			],
 		],
 	],
-	'mac-apps' => [
+	'mac-apps'   => [
 		'title' => __( 'Mac apps for site owners', 'float-menu' ),
 		'desc'  => __( 'Native macOS utilities for auditing, monitoring and optimizing your sites. They run on your Mac, not on your server.', 'float-menu' ),
 		'more'  => 'https://www.glaze.app/@mononinja',
@@ -236,7 +236,27 @@ $wow_sections = [
 			],
 		],
 	],
-	'websites' => [
+	'extensions' => [
+		'title' => __( 'Browser extensions', 'float-menu' ),
+		'desc'  => __( 'SEO tools for Chrome and Firefox: audit the page you are on, or research keywords and competitors without leaving the browser.', 'float-menu' ),
+		'items' => [
+			[
+				'title'   => 'Soft SEO',
+				'icon'    => 'SoftSEO.png',
+				'desc'    => __( 'An SEO and technical audit of the page you are on: 51 checks, each issue with a fix. Nothing leaves your browser unless you ask.', 'float-menu' ),
+				'chrome'  => 'https://chromewebstore.google.com/detail/soft-seo/dfilfogoaanmpjjlifgkbjlolclpbgcf',
+				'firefox' => 'https://addons.mozilla.org/firefox/addon/soft-seo/',
+			],
+			[
+				'title'   => 'Soft SEO Lab',
+				'icon'    => 'SoftSEOLab.png',
+				'desc'    => __( 'Keyword, SERP, competitor, backlink, rank and AI-mention research on your own DataForSEO account.', 'float-menu' ),
+				'chrome'  => 'https://chromewebstore.google.com/detail/soft-seo-lab/dfpcgfeomeidjnmfocaffbogpeknloij',
+				'firefox' => 'https://addons.mozilla.org/firefox/addon/soft-seo-lab/',
+			],
+		],
+	],
+	'websites'   => [
 		'title' => __( 'Websites', 'float-menu' ),
 		'items' => [
 			[
@@ -266,7 +286,7 @@ $wow_new_tab = '<span class="screen-reader-text">' . esc_html__( '(opens in a ne
             <img class="wow-company__logo" src="<?php echo esc_url( $wow_img_url . 'Wow-Company.png' ); ?>" width="56" height="56" alt="">
             <h1 class="wow-company__title">Wow-Company</h1>
             <p class="wow-company__intro">
-				<?php esc_html_e( 'WordPress plugins, themes and Mac apps for site owners. It started as a hobby and turned into a daily job.', 'float-menu' ); ?>
+				<?php esc_html_e( 'WordPress plugins, themes, Mac apps and browser extensions for site owners. It started as a hobby and turned into a daily job.', 'float-menu' ); ?>
             </p>
             <nav class="wow-company__nav" aria-label="<?php esc_attr_e( 'Sections', 'float-menu' ); ?>">
 				<?php foreach ( $wow_sections as $wow_key => $wow_section ) : ?>
@@ -309,6 +329,16 @@ $wow_new_tab = '<span class="screen-reader-text">' . esc_html__( '(opens in a ne
 										<?php esc_html_e( 'View app', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
                                     </a>
                                     <span class="wow-card__badge"><?php esc_html_e( 'macOS', 'float-menu' ); ?></span>
+								<?php endif; ?>
+								<?php if ( ! empty( $wow_item['chrome'] ) ) : ?>
+                                    <a href="<?php echo esc_url( add_query_arg( $wow_apps_utm, $wow_item['chrome'] ) ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'Chrome', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
+								<?php endif; ?>
+								<?php if ( ! empty( $wow_item['firefox'] ) ) : ?>
+                                    <a href="<?php echo esc_url( add_query_arg( $wow_apps_utm, $wow_item['firefox'] ) ); ?>" target="_blank" rel="noopener">
+										<?php esc_html_e( 'Firefox', 'float-menu' ); ?><?php echo $wow_new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+                                    </a>
 								<?php endif; ?>
 								<?php if ( ! empty( $wow_item['site'] ) ) : ?>
                                     <a href="<?php echo esc_url( $wow_item['site'] ); ?>" target="_blank" rel="noopener">

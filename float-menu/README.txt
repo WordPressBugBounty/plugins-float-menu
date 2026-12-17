@@ -5,7 +5,7 @@ Tags: floating menu, sticky menu, menu, navigation, side menu
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.0.0
+Stable tag: 8.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -203,6 +203,9 @@ No, **Float Menu is lightweight and optimized for speed**: the icons are inline 
 5. The menu on a site.
 
 == Changelog ==
+= 8.0.1 =
+* Improved: minor admin style changes
+
 = 8.0.0 =
 * Added: Live preview of the menu in the editor, on a desktop or a phone screen.
 * Added: Template gallery with live previews, with the templates of Float Menu Pro to see what they can do.

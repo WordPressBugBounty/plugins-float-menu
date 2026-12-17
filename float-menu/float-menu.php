@@ -3,7 +3,7 @@
  * Plugin Name:       Float Menu Lite
  * Plugin URI:        https://wow-estore.com/item/float-menu-pro/
  * Description:       Easily create floating menus of varying complexity
- * Version:           8.0.0
+ * Version:           8.0.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            Wow-Company

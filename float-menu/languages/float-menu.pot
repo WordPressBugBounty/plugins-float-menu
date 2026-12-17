@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T08:13:52+00:00\n"
+"POT-Creation-Date: 2026-12-17T14:15:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: float-menu\n"
@@ -39,27 +39,44 @@ msgstr ""
 msgid "https://wow-estore.com"
 msgstr ""
 
-#: admin/class-wowp-admin.php:41
+#: admin/class-wowp-admin.php:42
 msgid "Documentation"
 msgstr ""
 
-#: admin/class-wowp-admin.php:42
+#: admin/class-wowp-admin.php:43
 msgid "Changelog"
 msgstr ""
 
-#: admin/class-wowp-admin.php:43
+#: admin/class-wowp-admin.php:44
 #: admin/pages/6.pro.php:55
 msgid "Support"
 msgstr ""
 
-#: admin/class-wowp-admin.php:44
+#: admin/class-wowp-admin.php:45
 msgid "Rate us"
 msgstr ""
 
-#: admin/class-wowp-admin.php:57
+#: admin/class-wowp-admin.php:58
+#: admin/class-wowp-admin.php:109
 #: classes/Admin/Demo.php:265
-#: includes/page-welcome.php:258
+#: includes/page-welcome.php:278
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/class-wowp-admin.php:71
+msgid "SEO extensions for Firefox"
+msgstr ""
+
+#: admin/class-wowp-admin.php:71
+msgid "SEO extensions for Chrome"
+msgstr ""
+
+#: admin/class-wowp-admin.php:85
+msgid "SEO audit of any page"
+msgstr ""
+
+#: admin/class-wowp-admin.php:92
+msgid "Keyword and competitor research"
 msgstr ""
 
 #: admin/pages/1.list.php:19
@@ -1620,45 +1637,69 @@ msgid "See your site as visitors from any country see it: content, redirects and
 msgstr ""
 
 #: includes/page-welcome.php:240
+msgid "Browser extensions"
+msgstr ""
+
+#: includes/page-welcome.php:241
+msgid "SEO tools for Chrome and Firefox: audit the page you are on, or research keywords and competitors without leaving the browser."
+msgstr ""
+
+#: includes/page-welcome.php:246
+msgid "An SEO and technical audit of the page you are on: 51 checks, each issue with a fix. Nothing leaves your browser unless you ask."
+msgstr ""
+
+#: includes/page-welcome.php:253
+msgid "Keyword, SERP, competitor, backlink, rank and AI-mention research on your own DataForSEO account."
+msgstr ""
+
+#: includes/page-welcome.php:260
 msgid "Websites"
 msgstr ""
 
-#: includes/page-welcome.php:245
+#: includes/page-welcome.php:265
 msgid "Find the right online calculator: finance, health, math and more."
 msgstr ""
 
-#: includes/page-welcome.php:251
+#: includes/page-welcome.php:271
 msgid "Online calculators and converters for everyday tasks."
 msgstr ""
 
-#: includes/page-welcome.php:269
-msgid "WordPress plugins, themes and Mac apps for site owners. It started as a hobby and turned into a daily job."
+#: includes/page-welcome.php:289
+msgid "WordPress plugins, themes, Mac apps and browser extensions for site owners. It started as a hobby and turned into a daily job."
 msgstr ""
 
-#: includes/page-welcome.php:271
+#: includes/page-welcome.php:291
 msgid "Sections"
 msgstr ""
 
-#: includes/page-welcome.php:299
+#: includes/page-welcome.php:319
 msgid "WordPress.org"
 msgstr ""
 
-#: includes/page-welcome.php:304
+#: includes/page-welcome.php:324
 msgid "Pro version"
 msgstr ""
 
-#: includes/page-welcome.php:309
+#: includes/page-welcome.php:329
 msgid "View app"
 msgstr ""
 
-#: includes/page-welcome.php:311
+#: includes/page-welcome.php:331
 msgid "macOS"
 msgstr ""
 
-#: includes/page-welcome.php:315
+#: includes/page-welcome.php:335
+msgid "Chrome"
+msgstr ""
+
+#: includes/page-welcome.php:340
+msgid "Firefox"
+msgstr ""
+
+#: includes/page-welcome.php:345
 msgid "Visit site"
 msgstr ""
 
-#: includes/page-welcome.php:326
+#: includes/page-welcome.php:356
 msgid "See all apps"
 msgstr ""

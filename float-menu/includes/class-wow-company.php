@@ -2,7 +2,7 @@
 /**
  * Class Wow_Company
  *
- * The 'Wow Plugins' menu and its page with the plugins, themes, Mac apps and websites of Wow-Company.
+ * The 'Wow Plugins' menu and its page with the plugins, themes, Mac apps, browser extensions and websites of Wow-Company.
  * Every plugin of Wow-Company has a copy of this class: the first one loaded is used,
  * so the copies are kept the same in all plugins.
  *
